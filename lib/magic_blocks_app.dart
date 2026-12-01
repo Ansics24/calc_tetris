@@ -1,6 +1,7 @@
-import 'package:magic_blocks/magic_blocks_game.dart';
 import 'package:flame/game.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:magic_blocks/magic_blocks_game.dart';
 
 /// Root widget: hosts the game inside the safe area of the device, so camera
 /// cutouts and system bars never cover the game. The area around the game
@@ -17,6 +18,13 @@ class MagicBlocksApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
+      locale: const Locale('de'),
+      supportedLocales: const [Locale('de')],
+      localizationsDelegates: const [
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
       home: ValueListenableBuilder<List<Color>>(
         valueListenable: game.surroundColors,
         builder: (context, colors, child) => DecoratedBox(

@@ -1,5 +1,9 @@
 import 'dart:async';
 
+import 'package:flame/game.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart' show showLicensePage;
+import 'package:flutter/painting.dart';
 import 'package:magic_blocks/audio/music_player.dart';
 import 'package:magic_blocks/audio/sound_effect_player.dart';
 import 'package:magic_blocks/persistence/database_service.dart';
@@ -8,9 +12,6 @@ import 'package:magic_blocks/screens/endless/endless_game.dart';
 import 'package:magic_blocks/screens/tutorial/tutorial_game.dart';
 import 'package:magic_blocks/screens/welcome/welcome_screen.dart';
 import 'package:magic_blocks/theme/welcome_palette.dart';
-import 'package:flame/game.dart';
-import 'package:flutter/foundation.dart';
-import 'package:flutter/painting.dart';
 
 class MagicBlocksGame extends FlameGame {
   static const String welcomeRoute = 'welcome';
@@ -57,6 +58,10 @@ class MagicBlocksGame extends FlameGame {
             surroundColors.value = _tutorialSurround;
             router.pushReplacementNamed(tutorialRoute);
           },
+          onShowCredits: () => showLicensePage(
+            context: context,
+            applicationName: WelcomeScreen.gameName,
+          ),
         ),
       ),
       endlessRoute: Route(

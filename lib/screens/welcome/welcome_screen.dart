@@ -1,5 +1,6 @@
 import 'dart:developer' as dev;
 
+import 'package:flutter/widgets.dart';
 import 'package:magic_blocks/audio/music_player.dart';
 import 'package:magic_blocks/persistence/database_service.dart';
 import 'package:magic_blocks/persistence/in_memory_database_service.dart';
@@ -8,13 +9,13 @@ import 'package:magic_blocks/screens/welcome/game_mode_card.dart';
 import 'package:magic_blocks/screens/welcome/mascot.dart';
 import 'package:magic_blocks/theme/text_theme.dart';
 import 'package:magic_blocks/theme/welcome_palette.dart';
-import 'package:flutter/widgets.dart';
 
 /// Start screen: name of the game on top (in front of the mascot), one card
 /// per game mode below, all in front of a light sky.
 class WelcomeScreen extends StatefulWidget {
   static const Key skyKey = Key('welcome-sky');
   static const String gameName = 'Magic Blocks';
+  static const String creditsLabel = 'Lizenzen';
   static const String musicFile = 'welcome.m4a';
   static const String endlessDescription =
       'Löse Gleichungen, sammle Punkte und verbessere deinen persönlichen Highscore.';
@@ -23,6 +24,7 @@ class WelcomeScreen extends StatefulWidget {
   final MusicPlayer? musicPlayer;
   final void Function()? onStartEndless;
   final void Function()? onStartTutorial;
+  final void Function()? onShowCredits;
 
   const WelcomeScreen({
     super.key,
@@ -30,6 +32,7 @@ class WelcomeScreen extends StatefulWidget {
     this.musicPlayer,
     this.onStartEndless,
     this.onStartTutorial,
+    this.onShowCredits,
   });
 
   @override
@@ -147,6 +150,24 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
             onTap: widget.onStartEndless,
             secondaryLabel: 'Tutorial',
             onSecondaryTap: widget.onStartTutorial,
+          ),
+          const SizedBox(height: _gap),
+          Center(
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: widget.onShowCredits,
+              child: Padding(
+                padding: const EdgeInsets.all(12),
+                child: Text(
+                  WelcomeScreen.creditsLabel,
+                  style: textTheme.labelLarge!.copyWith(
+                    inherit: false,
+                    color: WelcomePalette.cardText,
+                    decoration: TextDecoration.underline,
+                  ),
+                ),
+              ),
+            ),
           ),
         ],
       ),

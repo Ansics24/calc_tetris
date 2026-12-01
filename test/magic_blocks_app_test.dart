@@ -1,8 +1,11 @@
-import 'package:magic_blocks/magic_blocks_app.dart';
-import 'package:magic_blocks/magic_blocks_game.dart';
 import 'package:flame/game.dart';
+import 'package:flutter/material.dart' show LicensePage, MaterialLocalizations;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:magic_blocks/magic_blocks_app.dart';
+import 'package:magic_blocks/magic_blocks_game.dart';
+import 'package:magic_blocks/screens/credits/credit_licenses.dart';
+import 'package:magic_blocks/screens/welcome/welcome_screen.dart';
 
 void main() {
   testWidgets('keeps the game out of the safe area of the device', (
@@ -31,6 +34,31 @@ void main() {
 
     // let delayed text redraw timers run out
     await tester.pump(const Duration(seconds: 1));
+  });
+
+  testWidgets('shows the licenses in german when the credits link is tapped', (
+    tester,
+  ) async {
+    registerCreditLicenses();
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(400, 800);
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(MagicBlocksApp(game: MagicBlocksGame()));
+    await tester.pump();
+    await tester.pump();
+
+    final link = find.text(WelcomeScreen.creditsLabel);
+    await tester.ensureVisible(link);
+    await tester.tap(link);
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pump(const Duration(seconds: 1));
+
+    final page = find.byType(LicensePage);
+    expect(page, findsOneWidget);
+    final localizations = MaterialLocalizations.of(tester.element(page));
+    expect(localizations.licensesPageTitle, 'Lizenzen');
+    expect(find.text('Puzzle Menu'), findsOneWidget);
   });
 
   testWidgets('starts its own game when none is given', (tester) async {

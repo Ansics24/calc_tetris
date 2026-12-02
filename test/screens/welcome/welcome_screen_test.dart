@@ -1,13 +1,13 @@
-import 'package:magic_blocks/audio/music_player.dart';
-import 'package:magic_blocks/persistence/database_service.dart';
-import 'package:magic_blocks/persistence/in_memory_database_service.dart';
-import 'package:magic_blocks/persistence/model/game_mode.dart';
-import 'package:magic_blocks/persistence/model/game_mode_name.dart';
-import 'package:magic_blocks/screens/welcome/card_button.dart';
-import 'package:magic_blocks/screens/welcome/game_mode_card.dart';
-import 'package:magic_blocks/screens/welcome/mascot.dart';
-import 'package:magic_blocks/screens/welcome/welcome_screen.dart';
-import 'package:magic_blocks/theme/welcome_palette.dart';
+import 'package:equablocks/audio/music_player.dart';
+import 'package:equablocks/persistence/database_service.dart';
+import 'package:equablocks/persistence/in_memory_database_service.dart';
+import 'package:equablocks/persistence/model/game_mode.dart';
+import 'package:equablocks/persistence/model/game_mode_name.dart';
+import 'package:equablocks/screens/welcome/card_button.dart';
+import 'package:equablocks/screens/welcome/game_mode_card.dart';
+import 'package:equablocks/screens/welcome/mascot.dart';
+import 'package:equablocks/screens/welcome/welcome_screen.dart';
+import 'package:equablocks/theme/welcome_palette.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -69,7 +69,7 @@ void _layoutTests() {
   testWidgets('shows the game name above the card', (tester) async {
     await _pumpScreen(tester);
 
-    expect(WelcomeScreen.gameName, 'Magic Blocks');
+    expect(WelcomeScreen.gameName, 'Equablocks');
     expect(_title(tester).bottom, lessThanOrEqualTo(_card(tester).top));
   });
 

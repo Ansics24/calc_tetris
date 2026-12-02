@@ -1,4 +1,4 @@
-import 'package:magic_blocks/util/german_number_format.dart';
+import 'package:equablocks/util/german_number_format.dart';
 import 'package:test/test.dart';
 
 void main() {

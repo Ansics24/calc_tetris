@@ -1,4 +1,4 @@
-package de.schulte.magic_blocks
+package de.schulte.equablocks
 
 import io.flutter.embedding.android.FlutterActivity
 

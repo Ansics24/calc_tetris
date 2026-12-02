@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:magic_blocks/audio/sound_files.dart';
+import 'package:equablocks/audio/sound_files.dart';
 import 'package:test/test.dart';
 
 void main() {

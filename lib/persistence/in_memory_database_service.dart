@@ -1,6 +1,6 @@
-import 'package:magic_blocks/persistence/database_service.dart';
-import 'package:magic_blocks/persistence/model/game_mode.dart';
-import 'package:magic_blocks/persistence/model/game_mode_name.dart';
+import 'package:equablocks/persistence/database_service.dart';
+import 'package:equablocks/persistence/model/game_mode.dart';
+import 'package:equablocks/persistence/model/game_mode_name.dart';
 
 /// Keeps the data only for the lifetime of the app.
 class InMemoryDatabaseService implements DatabaseService {

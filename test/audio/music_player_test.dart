@@ -1,4 +1,4 @@
-import 'package:magic_blocks/audio/music_player.dart';
+import 'package:equablocks/audio/music_player.dart';
 import 'package:test/test.dart';
 
 void main() {

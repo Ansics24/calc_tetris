@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:magic_blocks/theme/text_theme.dart';
+import 'package:equablocks/theme/text_theme.dart';
 import 'package:flutter/services.dart';
 
 /// Loads the font of the game, so that texts take the same room in widget

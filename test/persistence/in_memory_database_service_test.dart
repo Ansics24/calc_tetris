@@ -1,6 +1,6 @@
-import 'package:magic_blocks/persistence/database_service.dart';
-import 'package:magic_blocks/persistence/in_memory_database_service.dart';
-import 'package:magic_blocks/persistence/model/game_mode_name.dart';
+import 'package:equablocks/persistence/database_service.dart';
+import 'package:equablocks/persistence/in_memory_database_service.dart';
+import 'package:equablocks/persistence/model/game_mode_name.dart';
 import 'package:test/test.dart';
 
 import 'database_service_contract.dart';

@@ -1,15 +1,15 @@
 import 'dart:async';
 
-import 'package:magic_blocks/block/math/scoring/score_keeper.dart';
-import 'package:magic_blocks/block/math/seed/next_block_planner.dart';
-import 'package:magic_blocks/block/model/single_block.dart';
-import 'package:magic_blocks/layout/header/confirm_button.dart';
-import 'package:magic_blocks/layout/header/hud/header_layout.dart';
-import 'package:magic_blocks/layout/header/hud/hud_bar.dart';
-import 'package:magic_blocks/layout/header/next_block_display.dart';
-import 'package:magic_blocks/layout/header/next_block_display_style.dart';
-import 'package:magic_blocks/layout/header/stop_button.dart';
-import 'package:magic_blocks/theme/light_theme.dart';
+import 'package:equablocks/block/math/scoring/score_keeper.dart';
+import 'package:equablocks/block/math/seed/next_block_planner.dart';
+import 'package:equablocks/block/model/single_block.dart';
+import 'package:equablocks/layout/header/confirm_button.dart';
+import 'package:equablocks/layout/header/hud/header_layout.dart';
+import 'package:equablocks/layout/header/hud/hud_bar.dart';
+import 'package:equablocks/layout/header/next_block_display.dart';
+import 'package:equablocks/layout/header/next_block_display_style.dart';
+import 'package:equablocks/layout/header/stop_button.dart';
+import 'package:equablocks/theme/light_theme.dart';
 import 'package:flame/components.dart';
 
 /// Everything above the grid: score card, confirm button and next block card.

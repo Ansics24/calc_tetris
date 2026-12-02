@@ -1,5 +1,5 @@
-import 'package:magic_blocks/grid/play_mode.dart';
-import 'package:magic_blocks/grid/power_up_found_listener.dart';
+import 'package:equablocks/grid/play_mode.dart';
+import 'package:equablocks/grid/power_up_found_listener.dart';
 import 'package:test/test.dart';
 
 void main() {

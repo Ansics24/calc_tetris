@@ -1,7 +1,7 @@
-import 'package:magic_blocks/block/math/math_equals_block_component.dart';
-import 'package:magic_blocks/block/math/model/math_equals_block.dart';
-import 'package:magic_blocks/grid/model/grid_model.dart';
-import 'package:magic_blocks/util/int_vector_2.dart';
+import 'package:equablocks/block/math/math_equals_block_component.dart';
+import 'package:equablocks/block/math/model/math_equals_block.dart';
+import 'package:equablocks/grid/model/grid_model.dart';
+import 'package:equablocks/util/int_vector_2.dart';
 import 'package:test/test.dart';
 import 'package:uuid/uuid.dart';
 

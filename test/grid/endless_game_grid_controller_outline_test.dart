@@ -1,7 +1,7 @@
+import 'package:equablocks/block/active_block_outline.dart';
+import 'package:equablocks/grid/play_mode.dart';
+import 'package:equablocks/grid/power_up_found_listener.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:magic_blocks/block/active_block_outline.dart';
-import 'package:magic_blocks/grid/play_mode.dart';
-import 'package:magic_blocks/grid/power_up_found_listener.dart';
 
 import '../support/pump_outline_grid.dart';
 import '../support/test_grid.dart';

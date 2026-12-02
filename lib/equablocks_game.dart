@@ -1,19 +1,19 @@
 import 'dart:async';
 
+import 'package:equablocks/audio/music_player.dart';
+import 'package:equablocks/audio/sound_effect_player.dart';
+import 'package:equablocks/persistence/database_service.dart';
+import 'package:equablocks/persistence/in_memory_database_service.dart';
+import 'package:equablocks/screens/endless/endless_game.dart';
+import 'package:equablocks/screens/tutorial/tutorial_game.dart';
+import 'package:equablocks/screens/welcome/welcome_screen.dart';
+import 'package:equablocks/theme/welcome_palette.dart';
 import 'package:flame/game.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart' show showLicensePage;
 import 'package:flutter/painting.dart';
-import 'package:magic_blocks/audio/music_player.dart';
-import 'package:magic_blocks/audio/sound_effect_player.dart';
-import 'package:magic_blocks/persistence/database_service.dart';
-import 'package:magic_blocks/persistence/in_memory_database_service.dart';
-import 'package:magic_blocks/screens/endless/endless_game.dart';
-import 'package:magic_blocks/screens/tutorial/tutorial_game.dart';
-import 'package:magic_blocks/screens/welcome/welcome_screen.dart';
-import 'package:magic_blocks/theme/welcome_palette.dart';
 
-class MagicBlocksGame extends FlameGame {
+class EquablocksGame extends FlameGame {
   static const String welcomeRoute = 'welcome';
   static const String endlessRoute = 'endless';
   static const String tutorialRoute = 'tutorial';
@@ -35,7 +35,7 @@ class MagicBlocksGame extends FlameGame {
   final MusicPlayer _musicPlayer;
   final SoundEffectPlayer _soundEffectPlayer;
 
-  MagicBlocksGame({
+  EquablocksGame({
     DatabaseService? databaseService,
     MusicPlayer? musicPlayer,
     SoundEffectPlayer? soundEffectPlayer,

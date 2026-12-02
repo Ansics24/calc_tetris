@@ -1,4 +1,4 @@
-import 'package:magic_blocks/audio/sound_effect_player.dart';
+import 'package:equablocks/audio/sound_effect_player.dart';
 import 'package:test/test.dart';
 
 import '../support/recording_sound_effect_player.dart';

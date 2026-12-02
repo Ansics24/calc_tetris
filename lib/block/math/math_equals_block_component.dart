@@ -1,7 +1,7 @@
-import 'package:magic_blocks/block/math/appearance/block_tile.dart';
-import 'package:magic_blocks/block/math/appearance/tile_colors.dart';
-import 'package:magic_blocks/block/math/model/math_equals_block.dart';
-import 'package:magic_blocks/block/single_block_component.dart';
+import 'package:equablocks/block/math/appearance/block_tile.dart';
+import 'package:equablocks/block/math/appearance/tile_colors.dart';
+import 'package:equablocks/block/math/model/math_equals_block.dart';
+import 'package:equablocks/block/single_block_component.dart';
 import 'package:flutter/painting.dart';
 
 class MathEqualsBlockComponent extends SingleBlockComponent<MathEqualsBlock> {

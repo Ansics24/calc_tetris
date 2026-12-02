@@ -1,18 +1,18 @@
+import 'package:equablocks/equablocks_game.dart';
 import 'package:flame/game.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:magic_blocks/magic_blocks_game.dart';
 
 /// Root widget: hosts the game inside the safe area of the device, so camera
 /// cutouts and system bars never cover the game. The area around the game
 /// takes the colors the game asks for.
-class MagicBlocksApp extends StatelessWidget {
-  static const Key surroundKey = Key('magic-blocks-surround');
+class EquablocksApp extends StatelessWidget {
+  static const Key surroundKey = Key('equablocks-surround');
 
-  final MagicBlocksGame game;
+  final EquablocksGame game;
 
-  MagicBlocksApp({super.key, MagicBlocksGame? game})
-    : game = game ?? MagicBlocksGame();
+  EquablocksApp({super.key, EquablocksGame? game})
+    : game = game ?? EquablocksGame();
 
   @override
   Widget build(BuildContext context) {

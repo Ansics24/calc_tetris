@@ -1,4 +1,4 @@
-import 'package:magic_blocks/theme/light_theme.dart';
+import 'package:equablocks/theme/light_theme.dart';
 import 'package:flame/components.dart';
 import 'package:flutter/painting.dart';
 

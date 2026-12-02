@@ -1,10 +1,10 @@
-import 'package:magic_blocks/block/solution_strategy_singlerun_result.dart';
-import 'package:magic_blocks/grid/grid.dart';
-import 'package:magic_blocks/grid/power_up_found_listener.dart';
-import 'package:magic_blocks/layout/footer/cannon_button.dart';
-import 'package:magic_blocks/layout/footer/footer.dart';
-import 'package:magic_blocks/layout/footer/power_up_found_animation.dart';
-import 'package:magic_blocks/screens/endless/endless_game.dart';
+import 'package:equablocks/block/solution_strategy_singlerun_result.dart';
+import 'package:equablocks/grid/grid.dart';
+import 'package:equablocks/grid/power_up_found_listener.dart';
+import 'package:equablocks/layout/footer/cannon_button.dart';
+import 'package:equablocks/layout/footer/footer.dart';
+import 'package:equablocks/layout/footer/power_up_found_animation.dart';
+import 'package:equablocks/screens/endless/endless_game.dart';
 import 'package:flame/game.dart';
 import 'package:flutter_test/flutter_test.dart';
 

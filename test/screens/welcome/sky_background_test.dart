@@ -1,7 +1,7 @@
 import 'dart:ui';
 
-import 'package:magic_blocks/screens/welcome/sky_background.dart';
-import 'package:magic_blocks/theme/welcome_palette.dart';
+import 'package:equablocks/screens/welcome/sky_background.dart';
+import 'package:equablocks/theme/welcome_palette.dart';
 import 'package:flame/components.dart';
 import 'package:test/test.dart';
 

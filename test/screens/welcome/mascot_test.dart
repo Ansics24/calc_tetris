@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:magic_blocks/screens/welcome/mascot.dart';
+import 'package:equablocks/screens/welcome/mascot.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 

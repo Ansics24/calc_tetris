@@ -1,12 +1,12 @@
-import 'package:magic_blocks/block/block_remover.dart';
-import 'package:magic_blocks/block/math/math_equals_block_component.dart';
-import 'package:magic_blocks/block/math/model/math_equals_block.dart';
-import 'package:magic_blocks/block/solution_strategy.dart';
-import 'package:magic_blocks/block/solution_strategy_executor.dart';
-import 'package:magic_blocks/block/solution_strategy_singlerun_result.dart';
-import 'package:magic_blocks/grid/model/grid_model.dart';
-import 'package:magic_blocks/grid/model/grid_single_block_model.dart';
-import 'package:magic_blocks/util/int_vector_2.dart';
+import 'package:equablocks/block/block_remover.dart';
+import 'package:equablocks/block/math/math_equals_block_component.dart';
+import 'package:equablocks/block/math/model/math_equals_block.dart';
+import 'package:equablocks/block/solution_strategy.dart';
+import 'package:equablocks/block/solution_strategy_executor.dart';
+import 'package:equablocks/block/solution_strategy_singlerun_result.dart';
+import 'package:equablocks/grid/model/grid_model.dart';
+import 'package:equablocks/grid/model/grid_single_block_model.dart';
+import 'package:equablocks/util/int_vector_2.dart';
 import 'package:test/test.dart';
 
 import '../support/test_grid.dart';

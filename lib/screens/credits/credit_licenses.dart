@@ -1,6 +1,6 @@
+import 'package:equablocks/screens/credits/credit.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
-import 'package:magic_blocks/screens/credits/credit.dart';
 
 /// Full text of the font license, shipped with the font.
 const String fontLicenseAsset = 'assets/fonts/OFL.txt';

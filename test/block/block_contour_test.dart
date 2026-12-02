@@ -1,4 +1,4 @@
-import 'package:magic_blocks/block/block_contour.dart';
+import 'package:equablocks/block/block_contour.dart';
 import 'package:test/test.dart';
 
 /// Cells and corners are `(x, y)` in grid units, y points downwards.

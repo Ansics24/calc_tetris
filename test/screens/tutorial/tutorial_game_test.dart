@@ -1,20 +1,20 @@
-import 'package:magic_blocks/magic_blocks_app.dart';
+import 'package:equablocks/audio/sound_effect_player.dart';
+import 'package:equablocks/audio/sound_files.dart';
+import 'package:equablocks/equablocks_app.dart';
+import 'package:equablocks/equablocks_game.dart';
+import 'package:equablocks/grid/grid.dart';
+import 'package:equablocks/layout/footer/footer.dart';
+import 'package:equablocks/layout/footer/power_up_found_animation.dart';
+import 'package:equablocks/layout/header/confirm_button.dart';
+import 'package:equablocks/layout/header/stop_button.dart';
+import 'package:equablocks/persistence/in_memory_database_service.dart';
+import 'package:equablocks/persistence/model/game_mode_name.dart';
+import 'package:equablocks/screens/stopgame/stop_game_dialog.dart';
+import 'package:equablocks/screens/tutorial/tutorial_game.dart';
+import 'package:equablocks/screens/tutorial/tutorial_message_overlay.dart';
+import 'package:equablocks/screens/tutorial/tutorial_script.dart';
+import 'package:equablocks/screens/tutorial/tutorial_step.dart';
 import 'package:flame/components.dart';
-import 'package:magic_blocks/audio/sound_effect_player.dart';
-import 'package:magic_blocks/audio/sound_files.dart';
-import 'package:magic_blocks/grid/grid.dart';
-import 'package:magic_blocks/layout/footer/footer.dart';
-import 'package:magic_blocks/layout/footer/power_up_found_animation.dart';
-import 'package:magic_blocks/layout/header/confirm_button.dart';
-import 'package:magic_blocks/layout/header/stop_button.dart';
-import 'package:magic_blocks/persistence/in_memory_database_service.dart';
-import 'package:magic_blocks/persistence/model/game_mode_name.dart';
-import 'package:magic_blocks/screens/stopgame/stop_game_dialog.dart';
-import 'package:magic_blocks/screens/tutorial/tutorial_game.dart';
-import 'package:magic_blocks/screens/tutorial/tutorial_message_overlay.dart';
-import 'package:magic_blocks/screens/tutorial/tutorial_script.dart';
-import 'package:magic_blocks/screens/tutorial/tutorial_step.dart';
-import 'package:magic_blocks/magic_blocks_game.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../support/recording_sound_effect_player.dart';
@@ -32,16 +32,16 @@ Future<void> _settle(WidgetTester tester) async {
   }
 }
 
-Future<MagicBlocksGame> _pumpTutorial(
+Future<EquablocksGame> _pumpTutorial(
   WidgetTester tester, {
   InMemoryDatabaseService? databaseService,
   SoundEffectPlayer? soundEffectPlayer,
 }) async {
-  final game = MagicBlocksGame(
+  final game = EquablocksGame(
     databaseService: databaseService,
     soundEffectPlayer: soundEffectPlayer,
   );
-  await tester.pumpWidget(MagicBlocksApp(game: game));
+  await tester.pumpWidget(EquablocksApp(game: game));
   await tester.pump();
   await _settle(tester);
   await tester.pump(const Duration(seconds: 1));
@@ -50,17 +50,17 @@ Future<MagicBlocksGame> _pumpTutorial(
   return game;
 }
 
-TutorialGame _tutorial(MagicBlocksGame game) =>
+TutorialGame _tutorial(EquablocksGame game) =>
     game.descendants().whereType<TutorialGame>().first;
 
-TutorialMessageOverlay? _overlay(MagicBlocksGame game) =>
+TutorialMessageOverlay? _overlay(EquablocksGame game) =>
     game.descendants().whereType<TutorialMessageOverlay>().firstOrNull;
 
-Grid? _grid(MagicBlocksGame game) =>
+Grid? _grid(EquablocksGame game) =>
     game.descendants().whereType<Grid>().firstOrNull;
 
 /// Presses the button of the message that is shown.
-Future<void> _continue(WidgetTester tester, MagicBlocksGame game) async {
+Future<void> _continue(WidgetTester tester, EquablocksGame game) async {
   _overlay(game)!.continueButton.press();
   await tester.pump();
   // the new board loads and the block flies in
@@ -90,7 +90,7 @@ void _steerBlock(Grid grid, PlayStep step, {bool toSolution = true}) {
   }
 }
 
-Future<void> _place(WidgetTester tester, MagicBlocksGame game) async {
+Future<void> _place(WidgetTester tester, EquablocksGame game) async {
   _grid(game)!.endlessController.placeCurrentBlock();
   await tester.pump();
   // landing animation, solving, removing the solved blocks, counting up the
@@ -123,7 +123,7 @@ void main() {
   ) async {
     final game = await _pumpTutorial(tester);
 
-    expect(game.router.currentRoute.name, MagicBlocksGame.tutorialRoute);
+    expect(game.router.currentRoute.name, EquablocksGame.tutorialRoute);
     expect(_overlay(game)!.messageText.text, (script[0] as MessageStep).text);
     expect(game.descendants().whereType<Grid>(), isEmpty);
   });
@@ -350,7 +350,7 @@ void main() {
     game.descendants().whereType<StopGameDialog>().first.yesButton.press();
     await _settle(tester);
 
-    expect(game.router.currentRoute.name, MagicBlocksGame.welcomeRoute);
+    expect(game.router.currentRoute.name, EquablocksGame.welcomeRoute);
     expect(await service.loadGameMode(GameModeName.endless), isNull);
   });
 
@@ -374,7 +374,7 @@ void main() {
     }
     await _settle(tester);
 
-    expect(game.router.currentRoute.name, MagicBlocksGame.welcomeRoute);
+    expect(game.router.currentRoute.name, EquablocksGame.welcomeRoute);
     expect(game.descendants().whereType<TutorialGame>(), isEmpty);
   });
 
@@ -389,7 +389,7 @@ void main() {
     /// Goes through the steps until [reached], without playing them.
     Future<void> skipTo(
       WidgetTester tester,
-      MagicBlocksGame game,
+      EquablocksGame game,
       bool Function(TutorialStep) reached,
     ) async {
       final runner = _tutorial(game).runner;
@@ -413,10 +413,10 @@ void main() {
       (s) => s.findsCannon,
     );
 
-    Footer footer(MagicBlocksGame game) =>
+    Footer footer(EquablocksGame game) =>
         game.descendants().whereType<Footer>().single;
 
-    Future<MagicBlocksGame> atCannonStep(
+    Future<EquablocksGame> atCannonStep(
       WidgetTester tester, {
       SoundEffectPlayer? sounds,
     }) async {
@@ -427,7 +427,7 @@ void main() {
 
     Future<void> shoot(
       WidgetTester tester,
-      MagicBlocksGame game,
+      EquablocksGame game,
       int x,
       int y,
     ) async {
@@ -442,7 +442,7 @@ void main() {
       await tester.pump();
     }
 
-    Future<void> activate(WidgetTester tester, MagicBlocksGame game) async {
+    Future<void> activate(WidgetTester tester, EquablocksGame game) async {
       footer(game).cannonButton.press();
       await tester.pump();
     }
@@ -563,7 +563,7 @@ void main() {
 }
 
 /// Continues from the message that follows a solved step to the next board.
-Future<void> _continueToBoard(WidgetTester tester, MagicBlocksGame game) async {
+Future<void> _continueToBoard(WidgetTester tester, EquablocksGame game) async {
   await _continue(tester, game); // message -> next message or board
   while (_overlay(game) != null) {
     await _continue(tester, game);

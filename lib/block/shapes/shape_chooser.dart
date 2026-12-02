@@ -1,6 +1,6 @@
 import 'dart:math';
 
-import 'package:magic_blocks/block/shapes/compound_block_shape.dart';
+import 'package:equablocks/block/shapes/compound_block_shape.dart';
 
 class ShapeChooser {
   final Random _random = Random();

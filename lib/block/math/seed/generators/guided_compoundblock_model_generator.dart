@@ -1,11 +1,11 @@
 import 'dart:math';
 
-import 'package:magic_blocks/block/math/model/math_single_block.dart';
-import 'package:magic_blocks/block/math/seed/block_tokens.dart';
-import 'package:magic_blocks/block/math/seed/compoundblock_model_generator.dart';
-import 'package:magic_blocks/block/math/seed/hints/open_equation_hint_finder.dart';
-import 'package:magic_blocks/block/model/single_block.dart';
-import 'package:magic_blocks/block/shapes/shape_chooser.dart';
+import 'package:equablocks/block/math/model/math_single_block.dart';
+import 'package:equablocks/block/math/seed/block_tokens.dart';
+import 'package:equablocks/block/math/seed/compoundblock_model_generator.dart';
+import 'package:equablocks/block/math/seed/hints/open_equation_hint_finder.dart';
+import 'package:equablocks/block/model/single_block.dart';
+import 'package:equablocks/block/shapes/shape_chooser.dart';
 
 /// Generates blocks that are balanced (mostly digits, few symbols) and that
 /// often help to complete equations which already exist on the grid.

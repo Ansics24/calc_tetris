@@ -1,20 +1,20 @@
-import 'package:magic_blocks/audio/music_player.dart';
-import 'package:magic_blocks/audio/sound_effect_player.dart';
-import 'package:magic_blocks/audio/sound_files.dart';
-import 'package:magic_blocks/block/solution_strategy_singlerun_result.dart';
-import 'package:magic_blocks/magic_blocks_app.dart';
-import 'package:magic_blocks/grid/grid.dart';
-import 'package:magic_blocks/layout/footer/cannon_button.dart';
-import 'package:magic_blocks/layout/header/confirm_button.dart';
-import 'package:magic_blocks/layout/header/stop_button.dart';
-import 'package:magic_blocks/persistence/database_service.dart';
-import 'package:magic_blocks/persistence/in_memory_database_service.dart';
-import 'package:magic_blocks/persistence/model/game_mode_name.dart';
-import 'package:magic_blocks/screens/endless/endless_game.dart';
-import 'package:magic_blocks/screens/stopgame/stop_game_dialog.dart';
-import 'package:magic_blocks/screens/welcome/welcome_screen.dart';
-import 'package:magic_blocks/magic_blocks_game.dart';
-import 'package:magic_blocks/theme/welcome_palette.dart';
+import 'package:equablocks/audio/music_player.dart';
+import 'package:equablocks/audio/sound_effect_player.dart';
+import 'package:equablocks/audio/sound_files.dart';
+import 'package:equablocks/block/solution_strategy_singlerun_result.dart';
+import 'package:equablocks/equablocks_app.dart';
+import 'package:equablocks/equablocks_game.dart';
+import 'package:equablocks/grid/grid.dart';
+import 'package:equablocks/layout/footer/cannon_button.dart';
+import 'package:equablocks/layout/header/confirm_button.dart';
+import 'package:equablocks/layout/header/stop_button.dart';
+import 'package:equablocks/persistence/database_service.dart';
+import 'package:equablocks/persistence/in_memory_database_service.dart';
+import 'package:equablocks/persistence/model/game_mode_name.dart';
+import 'package:equablocks/screens/endless/endless_game.dart';
+import 'package:equablocks/screens/stopgame/stop_game_dialog.dart';
+import 'package:equablocks/screens/welcome/welcome_screen.dart';
+import 'package:equablocks/theme/welcome_palette.dart';
 import 'package:flame/game.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -23,18 +23,18 @@ import 'support/recording_music_player.dart';
 import 'support/recording_sound_effect_player.dart';
 import 'support/test_grid.dart';
 
-Future<MagicBlocksGame> _pumpGame(
+Future<EquablocksGame> _pumpGame(
   WidgetTester tester, {
   DatabaseService? databaseService,
   MusicPlayer? musicPlayer,
   SoundEffectPlayer? soundEffectPlayer,
 }) async {
-  final game = MagicBlocksGame(
+  final game = EquablocksGame(
     databaseService: databaseService,
     musicPlayer: musicPlayer,
     soundEffectPlayer: soundEffectPlayer,
   );
-  await tester.pumpWidget(MagicBlocksApp(game: game));
+  await tester.pumpWidget(EquablocksApp(game: game));
   await tester.pump();
   await _settle(tester);
   // Text boxes redraw delayed; let those timers run out.
@@ -48,10 +48,10 @@ Future<void> _tapEndlessCard(WidgetTester tester) =>
 Future<void> _tapTutorialButton(WidgetTester tester) =>
     tester.tap(find.text('Tutorial'));
 
-EndlessGame _endlessGame(MagicBlocksGame game) =>
+EndlessGame _endlessGame(EquablocksGame game) =>
     game.descendants().whereType<EndlessGame>().first;
 
-StopGameDialog? _stopDialog(MagicBlocksGame game) =>
+StopGameDialog? _stopDialog(EquablocksGame game) =>
     game.descendants().whereType<StopGameDialog>().firstOrNull;
 
 /// Lets the loading of images (e.g. the mascot) finish.
@@ -67,7 +67,7 @@ Future<void> _settle(WidgetTester tester) async {
   }
 }
 
-Future<MagicBlocksGame> _pumpEndlessGame(
+Future<EquablocksGame> _pumpEndlessGame(
   WidgetTester tester, {
   DatabaseService? databaseService,
 }) async {
@@ -77,7 +77,7 @@ Future<MagicBlocksGame> _pumpEndlessGame(
   return game;
 }
 
-Future<MagicBlocksGame> _pumpEndlessGameWith(
+Future<EquablocksGame> _pumpEndlessGameWith(
   WidgetTester tester,
   MusicPlayer musicPlayer,
 ) async {
@@ -87,7 +87,7 @@ Future<MagicBlocksGame> _pumpEndlessGameWith(
   return game;
 }
 
-Future<void> _pressStop(WidgetTester tester, MagicBlocksGame game) async {
+Future<void> _pressStop(WidgetTester tester, EquablocksGame game) async {
   game.descendants().whereType<StopButton>().first.press();
   await tester.pump();
 }
@@ -98,7 +98,7 @@ void main() {
   testWidgets('starts on the welcome route', (tester) async {
     final game = await _pumpGame(tester);
 
-    expect(game.router.currentRoute.name, MagicBlocksGame.welcomeRoute);
+    expect(game.router.currentRoute.name, EquablocksGame.welcomeRoute);
     expect(find.byType(WelcomeScreen), findsOneWidget);
   });
 
@@ -110,7 +110,7 @@ void main() {
     await _tapEndlessCard(tester);
     await tester.pump();
 
-    expect(game.router.currentRoute.name, MagicBlocksGame.endlessRoute);
+    expect(game.router.currentRoute.name, EquablocksGame.endlessRoute);
     expect(find.byType(WelcomeScreen), findsNothing);
   });
 
@@ -125,7 +125,7 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
     await tester.pump(const Duration(seconds: 1));
 
-    expect(game.router.currentRoute.name, MagicBlocksGame.tutorialRoute);
+    expect(game.router.currentRoute.name, EquablocksGame.tutorialRoute);
     expect(find.byType(WelcomeScreen), findsNothing);
   });
 
@@ -154,7 +154,7 @@ void main() {
   });
 
   group('sound of a solved equation in the endless game', () {
-    Future<MagicBlocksGame> pumpWith(
+    Future<EquablocksGame> pumpWith(
       WidgetTester tester,
       RecordingSoundEffectPlayer sounds,
     ) async {
@@ -335,7 +335,7 @@ void main() {
       await _tapEndlessCard(tester);
       await _settle(tester);
 
-      expect(game.router.currentRoute.name, MagicBlocksGame.endlessRoute);
+      expect(game.router.currentRoute.name, EquablocksGame.endlessRoute);
     });
 
     testWidgets('is silent when no music player is given', (tester) async {
@@ -382,7 +382,7 @@ void main() {
       await _pressStop(tester, game);
 
       expect(_stopDialog(game), isNotNull);
-      expect(game.router.currentRoute.name, MagicBlocksGame.endlessRoute);
+      expect(game.router.currentRoute.name, EquablocksGame.endlessRoute);
     });
 
     testWidgets('closes the question and goes on playing on Nein', (
@@ -395,7 +395,7 @@ void main() {
       await tester.pump();
 
       expect(_stopDialog(game), isNull);
-      expect(game.router.currentRoute.name, MagicBlocksGame.endlessRoute);
+      expect(game.router.currentRoute.name, EquablocksGame.endlessRoute);
     });
 
     testWidgets('can ask again after Nein', (tester) async {
@@ -416,7 +416,7 @@ void main() {
       _stopDialog(game)!.yesButton.press();
       await _settle(tester);
 
-      expect(game.router.currentRoute.name, MagicBlocksGame.welcomeRoute);
+      expect(game.router.currentRoute.name, EquablocksGame.welcomeRoute);
       expect(game.descendants().whereType<EndlessGame>(), isEmpty);
       expect(find.byType(WelcomeScreen), findsOneWidget);
     });
@@ -438,7 +438,7 @@ void main() {
 
   group('confirming the current block', () {
     /// Grid positions of the single blocks that landed in the grid.
-    List<Vector2> landedPositions(MagicBlocksGame game) {
+    List<Vector2> landedPositions(EquablocksGame game) {
       final content = game
           .descendants()
           .whereType<EndlessGame>()
@@ -451,7 +451,7 @@ void main() {
       ];
     }
 
-    Future<void> pressConfirm(WidgetTester tester, MagicBlocksGame game) async {
+    Future<void> pressConfirm(WidgetTester tester, EquablocksGame game) async {
       game.descendants().whereType<ConfirmButton>().first.press();
       // landing animation, then the strategy runs and the next block spawns
       await tester.pump();
@@ -570,7 +570,7 @@ void main() {
 
 /// Pumps the endless game and waits until the first block has flown in from
 /// the preview, as it can not be used before.
-Future<MagicBlocksGame> _pumpGameWithArrivedBlock(WidgetTester tester) async {
+Future<EquablocksGame> _pumpGameWithArrivedBlock(WidgetTester tester) async {
   final game = await _pumpEndlessGame(tester);
   await tester.pump(const Duration(seconds: 1));
   return game;

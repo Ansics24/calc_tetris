@@ -1,8 +1,8 @@
 import 'dart:math';
 
-import 'package:magic_blocks/grid/power_up_found_listener.dart';
-import 'package:magic_blocks/layout/footer/cannon_button.dart';
-import 'package:magic_blocks/layout/footer/powerup_button.dart';
+import 'package:equablocks/grid/power_up_found_listener.dart';
+import 'package:equablocks/layout/footer/cannon_button.dart';
+import 'package:equablocks/layout/footer/powerup_button.dart';
 import 'package:flame/components.dart';
 
 /// Space below the grid. Shows the power-ups the player can use.

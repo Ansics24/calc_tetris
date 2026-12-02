@@ -1,6 +1,6 @@
 import 'dart:developer';
 
-import 'package:magic_blocks/block/behaviour/compound_block_behaviour.dart';
+import 'package:equablocks/block/behaviour/compound_block_behaviour.dart';
 import 'package:flame/components.dart';
 import 'package:flame/events.dart';
 

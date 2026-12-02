@@ -1,16 +1,16 @@
 import 'dart:developer' as developer;
 import 'dart:ui' show Color, Paint;
 
-import 'package:magic_blocks/block/behaviour/snap_to_grid_when_dragging_behaviour.dart';
-import 'package:magic_blocks/block/block_component.dart';
-import 'package:magic_blocks/block/model/null_block.dart';
-import 'package:magic_blocks/block/model/single_block.dart';
-import 'package:magic_blocks/block/single_block_component.dart';
-import 'package:magic_blocks/block/single_block_component_factory.dart';
-import 'package:magic_blocks/grid/grid.dart';
-import 'package:magic_blocks/grid/queries/grid_model_aware.dart';
-import 'package:magic_blocks/grid/queries/position_in_grid_aware.dart';
-import 'package:magic_blocks/util/int_vector_2.dart';
+import 'package:equablocks/block/behaviour/snap_to_grid_when_dragging_behaviour.dart';
+import 'package:equablocks/block/block_component.dart';
+import 'package:equablocks/block/model/null_block.dart';
+import 'package:equablocks/block/model/single_block.dart';
+import 'package:equablocks/block/single_block_component.dart';
+import 'package:equablocks/block/single_block_component_factory.dart';
+import 'package:equablocks/grid/grid.dart';
+import 'package:equablocks/grid/queries/grid_model_aware.dart';
+import 'package:equablocks/grid/queries/position_in_grid_aware.dart';
+import 'package:equablocks/util/int_vector_2.dart';
 import 'package:flame/effects.dart';
 import 'package:flame/events.dart';
 import 'package:flame/image_composition.dart';

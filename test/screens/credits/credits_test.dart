@@ -1,5 +1,5 @@
+import 'package:equablocks/screens/credits/credit.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:magic_blocks/screens/credits/credit.dart';
 
 void main() {
   group('credits list', () {

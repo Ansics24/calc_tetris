@@ -1,11 +1,11 @@
 import 'dart:ui';
 
+import 'package:equablocks/block/block_contour.dart';
+import 'package:equablocks/block/compound_block_component.dart';
+import 'package:equablocks/block/outline_dashes.dart';
+import 'package:equablocks/grid/grid.dart';
+import 'package:equablocks/theme/light_theme.dart';
 import 'package:flame/components.dart';
-import 'package:magic_blocks/block/block_contour.dart';
-import 'package:magic_blocks/block/compound_block_component.dart';
-import 'package:magic_blocks/block/outline_dashes.dart';
-import 'package:magic_blocks/grid/grid.dart';
-import 'package:magic_blocks/theme/light_theme.dart';
 
 /// A subtle border around the visible blocks of its [CompoundBlockComponent],
 /// with dashes slowly running clockwise. Marks the block the player controls

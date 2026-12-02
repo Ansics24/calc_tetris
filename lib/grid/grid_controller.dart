@@ -1,6 +1,6 @@
-import 'package:magic_blocks/grid/grid.dart';
-import 'package:magic_blocks/grid/model/grid_model.dart';
-import 'package:magic_blocks/util/int_vector_2.dart';
+import 'package:equablocks/grid/grid.dart';
+import 'package:equablocks/grid/model/grid_model.dart';
+import 'package:equablocks/util/int_vector_2.dart';
 
 /// What the outside of a grid asks its controller to do. The game mode decides
 /// which controller a grid gets, so every mode can bring its own rules.

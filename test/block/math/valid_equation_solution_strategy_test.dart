@@ -1,7 +1,7 @@
-import 'package:magic_blocks/block/math/model/equation.dart';
-import 'package:magic_blocks/block/math/scoring/score_calculator.dart';
-import 'package:magic_blocks/block/math/valid_equation_solution_strategy.dart';
-import 'package:magic_blocks/util/int_vector_2.dart';
+import 'package:equablocks/block/math/model/equation.dart';
+import 'package:equablocks/block/math/scoring/score_calculator.dart';
+import 'package:equablocks/block/math/valid_equation_solution_strategy.dart';
+import 'package:equablocks/util/int_vector_2.dart';
 import 'package:test/test.dart';
 
 import 'sample_grids/sample_grid_7x7.dart';

@@ -1,4 +1,4 @@
-import 'package:magic_blocks/theme/text_theme.dart';
+import 'package:equablocks/theme/text_theme.dart';
 import 'package:flutter/material.dart';
 
 /// Look of the [ScoreDisplay]: any [BoxDecoration] (border, gradient, radius,

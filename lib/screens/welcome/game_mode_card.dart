@@ -1,7 +1,7 @@
-import 'package:magic_blocks/screens/welcome/card_button.dart';
-import 'package:magic_blocks/theme/text_theme.dart';
-import 'package:magic_blocks/theme/welcome_palette.dart';
-import 'package:magic_blocks/util/german_number_format.dart';
+import 'package:equablocks/screens/welcome/card_button.dart';
+import 'package:equablocks/theme/text_theme.dart';
+import 'package:equablocks/theme/welcome_palette.dart';
+import 'package:equablocks/util/german_number_format.dart';
 import 'package:flutter/widgets.dart';
 
 /// Card presenting one game mode with its image, description and high score.

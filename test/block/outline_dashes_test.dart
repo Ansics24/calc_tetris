@@ -1,4 +1,4 @@
-import 'package:magic_blocks/block/outline_dashes.dart';
+import 'package:equablocks/block/outline_dashes.dart';
 import 'package:test/test.dart';
 
 /// Dashes are `(start, end)` distances along a closed contour.

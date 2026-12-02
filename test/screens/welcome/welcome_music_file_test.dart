@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:magic_blocks/screens/welcome/welcome_screen.dart';
+import 'package:equablocks/screens/welcome/welcome_screen.dart';
 import 'package:test/test.dart';
 
 void main() {

@@ -1,4 +1,4 @@
-# Magic Blocks
+# Equablocks
 
 A new Flutter project.
 

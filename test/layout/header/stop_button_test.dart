@@ -1,4 +1,4 @@
-import 'package:magic_blocks/layout/header/stop_button.dart';
+import 'package:equablocks/layout/header/stop_button.dart';
 import 'package:flame/components.dart';
 import 'package:test/test.dart';
 

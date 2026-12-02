@@ -1,16 +1,16 @@
+import 'package:equablocks/block/math/math_single_block_component_factory.dart';
+import 'package:equablocks/block/math/model/math_number_block.dart';
+import 'package:equablocks/block/math/seed/compoundblock_model_generator.dart';
+import 'package:equablocks/block/math/seed/next_block_planner.dart';
+import 'package:equablocks/block/math/seed/spawn_position_chooser.dart';
+import 'package:equablocks/block/math/valid_equation_solution_strategy.dart';
+import 'package:equablocks/block/model/null_block.dart';
+import 'package:equablocks/block/model/single_block.dart';
+import 'package:equablocks/grid/endless_game_grid_controller.dart';
+import 'package:equablocks/grid/grid.dart';
+import 'package:equablocks/util/int_vector_2.dart';
 import 'package:flame/game.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:magic_blocks/block/math/math_single_block_component_factory.dart';
-import 'package:magic_blocks/block/math/model/math_number_block.dart';
-import 'package:magic_blocks/block/math/seed/compoundblock_model_generator.dart';
-import 'package:magic_blocks/block/math/seed/next_block_planner.dart';
-import 'package:magic_blocks/block/math/seed/spawn_position_chooser.dart';
-import 'package:magic_blocks/block/math/valid_equation_solution_strategy.dart';
-import 'package:magic_blocks/block/model/null_block.dart';
-import 'package:magic_blocks/block/model/single_block.dart';
-import 'package:magic_blocks/grid/endless_game_grid_controller.dart';
-import 'package:magic_blocks/grid/grid.dart';
-import 'package:magic_blocks/util/int_vector_2.dart';
 
 /// Always an L of three number blocks: `model[x][y]`, bottom right is empty.
 class _LShapeGenerator implements CompoundblockModelGenerator {

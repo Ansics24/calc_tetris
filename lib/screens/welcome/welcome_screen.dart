@@ -1,20 +1,20 @@
 import 'dart:developer' as dev;
 
+import 'package:equablocks/audio/music_player.dart';
+import 'package:equablocks/persistence/database_service.dart';
+import 'package:equablocks/persistence/in_memory_database_service.dart';
+import 'package:equablocks/persistence/model/game_mode_name.dart';
+import 'package:equablocks/screens/welcome/game_mode_card.dart';
+import 'package:equablocks/screens/welcome/mascot.dart';
+import 'package:equablocks/theme/text_theme.dart';
+import 'package:equablocks/theme/welcome_palette.dart';
 import 'package:flutter/widgets.dart';
-import 'package:magic_blocks/audio/music_player.dart';
-import 'package:magic_blocks/persistence/database_service.dart';
-import 'package:magic_blocks/persistence/in_memory_database_service.dart';
-import 'package:magic_blocks/persistence/model/game_mode_name.dart';
-import 'package:magic_blocks/screens/welcome/game_mode_card.dart';
-import 'package:magic_blocks/screens/welcome/mascot.dart';
-import 'package:magic_blocks/theme/text_theme.dart';
-import 'package:magic_blocks/theme/welcome_palette.dart';
 
 /// Start screen: name of the game on top (in front of the mascot), one card
 /// per game mode below, all in front of a light sky.
 class WelcomeScreen extends StatefulWidget {
   static const Key skyKey = Key('welcome-sky');
-  static const String gameName = 'Magic Blocks';
+  static const String gameName = 'Equablocks';
   static const String creditsLabel = 'Lizenzen';
   static const String musicFile = 'welcome.m4a';
   static const String endlessDescription =

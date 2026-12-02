@@ -1,7 +1,7 @@
-import 'package:magic_blocks/block/math/model/math_number_block.dart';
-import 'package:magic_blocks/block/math/seed/compoundblock_model_generator.dart';
-import 'package:magic_blocks/block/math/seed/next_block_planner.dart';
-import 'package:magic_blocks/block/model/single_block.dart';
+import 'package:equablocks/block/math/model/math_number_block.dart';
+import 'package:equablocks/block/math/seed/compoundblock_model_generator.dart';
+import 'package:equablocks/block/math/seed/next_block_planner.dart';
+import 'package:equablocks/block/model/single_block.dart';
 import 'package:test/test.dart';
 
 class _SequenceGenerator implements CompoundblockModelGenerator {

@@ -1,8 +1,8 @@
-import 'package:magic_blocks/block/math/model/equation.dart';
-import 'package:magic_blocks/block/math/model/math_equals_block.dart';
-import 'package:magic_blocks/block/math/model/math_number_block.dart';
-import 'package:magic_blocks/block/math/model/math_operant_block.dart';
-import 'package:magic_blocks/block/math/model/math_operant_type.dart';
+import 'package:equablocks/block/math/model/equation.dart';
+import 'package:equablocks/block/math/model/math_equals_block.dart';
+import 'package:equablocks/block/math/model/math_number_block.dart';
+import 'package:equablocks/block/math/model/math_operant_block.dart';
+import 'package:equablocks/block/math/model/math_operant_type.dart';
 import 'package:test/test.dart';
 
 void main() {

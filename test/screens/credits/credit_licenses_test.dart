@@ -1,8 +1,8 @@
+import 'package:equablocks/screens/credits/credit.dart';
+import 'package:equablocks/screens/credits/credit_licenses.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:magic_blocks/screens/credits/credit.dart';
-import 'package:magic_blocks/screens/credits/credit_licenses.dart';
 
 String _text(LicenseEntry entry) =>
     entry.paragraphs.map((paragraph) => paragraph.text).join('\n');

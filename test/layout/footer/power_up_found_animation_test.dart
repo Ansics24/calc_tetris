@@ -1,6 +1,6 @@
-import 'package:magic_blocks/grid/power_up_found_listener.dart';
-import 'package:magic_blocks/layout/footer/cannon_button.dart';
-import 'package:magic_blocks/layout/footer/power_up_found_animation.dart';
+import 'package:equablocks/grid/power_up_found_listener.dart';
+import 'package:equablocks/layout/footer/cannon_button.dart';
+import 'package:equablocks/layout/footer/power_up_found_animation.dart';
 import 'package:flame/game.dart';
 import 'package:flutter_test/flutter_test.dart';
 

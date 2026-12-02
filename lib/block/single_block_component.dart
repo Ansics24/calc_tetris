@@ -1,9 +1,9 @@
 import 'dart:async';
 
-import 'package:magic_blocks/block/block_component.dart';
-import 'package:magic_blocks/block/model/single_block.dart';
-import 'package:magic_blocks/grid/grid.dart';
-import 'package:magic_blocks/theme/light_theme.dart';
+import 'package:equablocks/block/block_component.dart';
+import 'package:equablocks/block/model/single_block.dart';
+import 'package:equablocks/grid/grid.dart';
+import 'package:equablocks/theme/light_theme.dart';
 import 'package:flame/components.dart';
 import 'package:flutter/painting.dart';
 

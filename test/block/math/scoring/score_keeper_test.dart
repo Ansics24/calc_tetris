@@ -1,4 +1,4 @@
-import 'package:magic_blocks/block/math/scoring/score_keeper.dart';
+import 'package:equablocks/block/math/scoring/score_keeper.dart';
 import 'package:test/test.dart';
 
 void main() {

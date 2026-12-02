@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:magic_blocks/theme/text_theme.dart';
+import 'package:equablocks/theme/text_theme.dart';
 import 'package:flutter/painting.dart';
 import 'package:test/test.dart';
 

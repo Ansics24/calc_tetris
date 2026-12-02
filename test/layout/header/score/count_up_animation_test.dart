@@ -1,4 +1,4 @@
-import 'package:magic_blocks/layout/header/score/count_up_animation.dart';
+import 'package:equablocks/layout/header/score/count_up_animation.dart';
 import 'package:test/test.dart';
 
 void main() {

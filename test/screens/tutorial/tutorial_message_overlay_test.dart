@@ -1,4 +1,4 @@
-import 'package:magic_blocks/screens/tutorial/tutorial_message_overlay.dart';
+import 'package:equablocks/screens/tutorial/tutorial_message_overlay.dart';
 import 'package:flame/components.dart';
 import 'package:flame/events.dart';
 import 'package:test/test.dart';

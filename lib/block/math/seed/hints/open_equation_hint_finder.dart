@@ -1,11 +1,11 @@
 import 'dart:math';
 
-import 'package:magic_blocks/block/math/model/equation.dart';
-import 'package:magic_blocks/block/math/scoring/digit_multiplier_score_calculator.dart';
-import 'package:magic_blocks/block/math/scoring/score_calculator.dart';
-import 'package:magic_blocks/block/math/seed/block_tokens.dart';
-import 'package:magic_blocks/block/math/seed/hints/open_equation_hints.dart';
-import 'package:magic_blocks/block/model/single_block.dart';
+import 'package:equablocks/block/math/model/equation.dart';
+import 'package:equablocks/block/math/scoring/digit_multiplier_score_calculator.dart';
+import 'package:equablocks/block/math/scoring/score_calculator.dart';
+import 'package:equablocks/block/math/seed/block_tokens.dart';
+import 'package:equablocks/block/math/seed/hints/open_equation_hints.dart';
+import 'package:equablocks/block/model/single_block.dart';
 
 /// Looks for empty cells next to existing blocks and finds out which tokens
 /// would help to finish an equation there.

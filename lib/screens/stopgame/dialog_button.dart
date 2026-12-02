@@ -1,5 +1,5 @@
-import 'package:magic_blocks/theme/light_theme.dart';
-import 'package:magic_blocks/theme/text_theme.dart';
+import 'package:equablocks/theme/light_theme.dart';
+import 'package:equablocks/theme/text_theme.dart';
 import 'package:flame/components.dart';
 import 'package:flame/events.dart';
 import 'package:flutter/painting.dart';

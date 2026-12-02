@@ -1,4 +1,4 @@
-import 'package:magic_blocks/block/shapes/shape_chooser.dart';
+import 'package:equablocks/block/shapes/shape_chooser.dart';
 import 'package:test/test.dart';
 
 void main() {

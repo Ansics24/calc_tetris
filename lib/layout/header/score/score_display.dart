@@ -1,6 +1,6 @@
-import 'package:magic_blocks/layout/header/score/count_up_animation.dart';
-import 'package:magic_blocks/layout/header/score/score_display_style.dart';
-import 'package:magic_blocks/theme/light_theme.dart';
+import 'package:equablocks/layout/header/score/count_up_animation.dart';
+import 'package:equablocks/layout/header/score/score_display_style.dart';
+import 'package:equablocks/theme/light_theme.dart';
 import 'package:flame/components.dart';
 import 'package:flutter/painting.dart';
 

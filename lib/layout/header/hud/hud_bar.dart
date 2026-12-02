@@ -1,10 +1,10 @@
 import 'dart:async';
 
-import 'package:magic_blocks/block/math/scoring/score_keeper.dart';
-import 'package:magic_blocks/layout/header/hud/hud_panel.dart';
-import 'package:magic_blocks/layout/header/score/score_display.dart';
-import 'package:magic_blocks/layout/header/score/score_display_style.dart';
-import 'package:magic_blocks/theme/light_theme.dart';
+import 'package:equablocks/block/math/scoring/score_keeper.dart';
+import 'package:equablocks/layout/header/hud/hud_panel.dart';
+import 'package:equablocks/layout/header/score/score_display.dart';
+import 'package:equablocks/layout/header/score/score_display_style.dart';
+import 'package:equablocks/theme/light_theme.dart';
 import 'package:flame/components.dart';
 import 'package:flutter/painting.dart';
 

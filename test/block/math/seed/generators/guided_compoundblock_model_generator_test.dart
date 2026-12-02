@@ -1,12 +1,12 @@
 import 'dart:math';
 
-import 'package:magic_blocks/block/math/seed/generators/guided_compoundblock_model_generator.dart';
-import 'package:magic_blocks/block/math/seed/hints/open_equation_hint_finder.dart';
-import 'package:magic_blocks/block/math/seed/hints/open_equation_hints.dart';
-import 'package:magic_blocks/block/model/null_block.dart';
-import 'package:magic_blocks/block/model/single_block.dart';
-import 'package:magic_blocks/block/shapes/compound_block_shape.dart';
-import 'package:magic_blocks/block/shapes/shape_chooser.dart';
+import 'package:equablocks/block/math/seed/generators/guided_compoundblock_model_generator.dart';
+import 'package:equablocks/block/math/seed/hints/open_equation_hint_finder.dart';
+import 'package:equablocks/block/math/seed/hints/open_equation_hints.dart';
+import 'package:equablocks/block/model/null_block.dart';
+import 'package:equablocks/block/model/single_block.dart';
+import 'package:equablocks/block/shapes/compound_block_shape.dart';
+import 'package:equablocks/block/shapes/shape_chooser.dart';
 import 'package:test/test.dart';
 
 import '../support/grid_fixtures.dart';

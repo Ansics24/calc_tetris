@@ -1,7 +1,7 @@
-import 'package:magic_blocks/block/model/null_block.dart';
-import 'package:magic_blocks/block/model/single_block.dart';
-import 'package:magic_blocks/grid/model/grid_model.dart';
-import 'package:magic_blocks/util/int_vector_2.dart';
+import 'package:equablocks/block/model/null_block.dart';
+import 'package:equablocks/block/model/single_block.dart';
+import 'package:equablocks/grid/model/grid_model.dart';
+import 'package:equablocks/util/int_vector_2.dart';
 
 /// Returns the top left positions at which the block can enter the grid
 /// without overlapping an already blocked cell. [block] is indexed `[x][y]`,

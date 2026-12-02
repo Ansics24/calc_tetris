@@ -1,17 +1,17 @@
+import 'package:equablocks/audio/flame_music_player.dart';
+import 'package:equablocks/audio/flame_sound_effect_player.dart';
+import 'package:equablocks/equablocks_app.dart';
+import 'package:equablocks/equablocks_game.dart';
+import 'package:equablocks/persistence/sqlite_database_service.dart';
+import 'package:equablocks/screens/credits/credit_licenses.dart';
 import 'package:flutter/material.dart';
-import 'package:magic_blocks/audio/flame_music_player.dart';
-import 'package:magic_blocks/audio/flame_sound_effect_player.dart';
-import 'package:magic_blocks/magic_blocks_app.dart';
-import 'package:magic_blocks/magic_blocks_game.dart';
-import 'package:magic_blocks/persistence/sqlite_database_service.dart';
-import 'package:magic_blocks/screens/credits/credit_licenses.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
   registerCreditLicenses();
   runApp(
-    MagicBlocksApp(
-      game: MagicBlocksGame(
+    EquablocksApp(
+      game: EquablocksGame(
         databaseService: SqliteDatabaseService(),
         musicPlayer: FlameMusicPlayer(),
         soundEffectPlayer: FlameSoundEffectPlayer(),

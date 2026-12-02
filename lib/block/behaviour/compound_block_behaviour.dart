@@ -1,6 +1,6 @@
-import 'package:magic_blocks/block/compound_block_component.dart';
-import 'package:magic_blocks/grid/grid.dart';
-import 'package:magic_blocks/grid/grid_controller.dart';
+import 'package:equablocks/block/compound_block_component.dart';
+import 'package:equablocks/grid/grid.dart';
+import 'package:equablocks/grid/grid_controller.dart';
 import 'package:flame/components.dart';
 
 abstract class CompoundBlockBehaviour extends PositionComponent {

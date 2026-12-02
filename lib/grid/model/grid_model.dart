@@ -1,15 +1,15 @@
 import 'dart:developer';
 
-import 'package:magic_blocks/block/compound_block_component.dart';
-import 'package:magic_blocks/block/model/null_block.dart';
-import 'package:magic_blocks/block/single_block_component.dart';
-import 'package:magic_blocks/grid/exception/grid_position_occupied_exception.dart';
-import 'package:magic_blocks/grid/grid.dart';
-import 'package:magic_blocks/grid/model/connected_blocks.dart';
-import 'package:magic_blocks/grid/model/grid_single_block_model.dart';
-import 'package:magic_blocks/grid/queries/grid_model_aware.dart';
-import 'package:magic_blocks/grid/queries/position_in_grid_finder.dart';
-import 'package:magic_blocks/util/int_vector_2.dart';
+import 'package:equablocks/block/compound_block_component.dart';
+import 'package:equablocks/block/model/null_block.dart';
+import 'package:equablocks/block/single_block_component.dart';
+import 'package:equablocks/grid/exception/grid_position_occupied_exception.dart';
+import 'package:equablocks/grid/grid.dart';
+import 'package:equablocks/grid/model/connected_blocks.dart';
+import 'package:equablocks/grid/model/grid_single_block_model.dart';
+import 'package:equablocks/grid/queries/grid_model_aware.dart';
+import 'package:equablocks/grid/queries/position_in_grid_finder.dart';
+import 'package:equablocks/util/int_vector_2.dart';
 import 'package:flame/components.dart';
 import 'package:uuid/uuid.dart';
 

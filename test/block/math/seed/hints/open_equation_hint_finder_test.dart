@@ -1,7 +1,7 @@
-import 'package:magic_blocks/block/math/model/equation.dart';
-import 'package:magic_blocks/block/math/scoring/score_calculator.dart';
-import 'package:magic_blocks/block/math/seed/hints/open_equation_hint_finder.dart';
-import 'package:magic_blocks/block/math/seed/hints/open_equation_hints.dart';
+import 'package:equablocks/block/math/model/equation.dart';
+import 'package:equablocks/block/math/scoring/score_calculator.dart';
+import 'package:equablocks/block/math/seed/hints/open_equation_hint_finder.dart';
+import 'package:equablocks/block/math/seed/hints/open_equation_hints.dart';
 import 'package:test/test.dart';
 
 import '../support/grid_fixtures.dart';

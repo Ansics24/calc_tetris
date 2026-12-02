@@ -1,15 +1,15 @@
-import 'package:magic_blocks/block/math/math_number_block_component.dart';
-import 'package:magic_blocks/block/math/math_single_block_component_factory.dart';
-import 'package:magic_blocks/block/math/model/math_number_block.dart';
-import 'package:magic_blocks/block/math/model/math_single_block.dart';
-import 'package:magic_blocks/block/math/seed/compoundblock_model_generator.dart';
-import 'package:magic_blocks/block/math/seed/next_block_planner.dart';
-import 'package:magic_blocks/block/math/seed/spawn_position_chooser.dart';
-import 'package:magic_blocks/block/solution_strategy.dart';
-import 'package:magic_blocks/grid/endless_game_grid_controller.dart';
-import 'package:magic_blocks/grid/model/grid_model.dart';
-import 'package:magic_blocks/screens/gameover/game_over_listener.dart';
-import 'package:magic_blocks/util/int_vector_2.dart';
+import 'package:equablocks/block/math/math_number_block_component.dart';
+import 'package:equablocks/block/math/math_single_block_component_factory.dart';
+import 'package:equablocks/block/math/model/math_number_block.dart';
+import 'package:equablocks/block/math/model/math_single_block.dart';
+import 'package:equablocks/block/math/seed/compoundblock_model_generator.dart';
+import 'package:equablocks/block/math/seed/next_block_planner.dart';
+import 'package:equablocks/block/math/seed/spawn_position_chooser.dart';
+import 'package:equablocks/block/solution_strategy.dart';
+import 'package:equablocks/grid/endless_game_grid_controller.dart';
+import 'package:equablocks/grid/model/grid_model.dart';
+import 'package:equablocks/screens/gameover/game_over_listener.dart';
+import 'package:equablocks/util/int_vector_2.dart';
 import 'package:test/test.dart';
 import 'package:uuid/uuid.dart';
 

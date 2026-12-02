@@ -1,9 +1,9 @@
 import 'dart:typed_data';
 import 'dart:ui';
 
-import 'package:magic_blocks/layout/footer/cannon_button.dart';
-import 'package:magic_blocks/layout/footer/powerup_button.dart';
-import 'package:magic_blocks/theme/light_theme.dart';
+import 'package:equablocks/layout/footer/cannon_button.dart';
+import 'package:equablocks/layout/footer/powerup_button.dart';
+import 'package:equablocks/theme/light_theme.dart';
 import 'package:flame/components.dart';
 import 'package:test/test.dart';
 

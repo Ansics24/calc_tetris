@@ -1,11 +1,11 @@
+import 'package:equablocks/equablocks_app.dart';
+import 'package:equablocks/equablocks_game.dart';
+import 'package:equablocks/screens/credits/credit_licenses.dart';
+import 'package:equablocks/screens/welcome/welcome_screen.dart';
 import 'package:flame/game.dart';
 import 'package:flutter/material.dart' show LicensePage, MaterialLocalizations;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:magic_blocks/magic_blocks_app.dart';
-import 'package:magic_blocks/magic_blocks_game.dart';
-import 'package:magic_blocks/screens/credits/credit_licenses.dart';
-import 'package:magic_blocks/screens/welcome/welcome_screen.dart';
 
 void main() {
   testWidgets('keeps the game out of the safe area of the device', (
@@ -22,11 +22,11 @@ void main() {
     tester.view.viewPadding = tester.view.padding;
     addTearDown(tester.view.reset);
 
-    await tester.pumpWidget(MagicBlocksApp(game: MagicBlocksGame()));
+    await tester.pumpWidget(EquablocksApp(game: EquablocksGame()));
     await tester.pump();
     await tester.pump();
 
-    final rect = tester.getRect(find.byType(GameWidget<MagicBlocksGame>));
+    final rect = tester.getRect(find.byType(GameWidget<EquablocksGame>));
     expect(rect.top, 40);
     expect(rect.bottom, 800 - 30);
     expect(rect.left, 10);
@@ -43,7 +43,7 @@ void main() {
     tester.view.devicePixelRatio = 1;
     tester.view.physicalSize = const Size(400, 800);
     addTearDown(tester.view.reset);
-    await tester.pumpWidget(MagicBlocksApp(game: MagicBlocksGame()));
+    await tester.pumpWidget(EquablocksApp(game: EquablocksGame()));
     await tester.pump();
     await tester.pump();
 
@@ -62,11 +62,11 @@ void main() {
   });
 
   testWidgets('starts its own game when none is given', (tester) async {
-    await tester.pumpWidget(MagicBlocksApp());
+    await tester.pumpWidget(EquablocksApp());
     await tester.pump();
     await tester.pump();
 
-    expect(find.byType(GameWidget<MagicBlocksGame>), findsOneWidget);
+    expect(find.byType(GameWidget<EquablocksGame>), findsOneWidget);
 
     await tester.pump(const Duration(seconds: 1));
   });
@@ -74,8 +74,8 @@ void main() {
   testWidgets('paints the area around the game in the colors of the game', (
     tester,
   ) async {
-    final game = MagicBlocksGame();
-    await tester.pumpWidget(MagicBlocksApp(game: game));
+    final game = EquablocksGame();
+    await tester.pumpWidget(EquablocksApp(game: game));
     await tester.pump();
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
@@ -96,7 +96,7 @@ void main() {
 
 List<Color>? _surroundGradientColors(WidgetTester tester) {
   final surround = tester.widget<DecoratedBox>(
-    find.byKey(MagicBlocksApp.surroundKey),
+    find.byKey(EquablocksApp.surroundKey),
   );
   final decoration = surround.decoration as BoxDecoration;
   return (decoration.gradient as LinearGradient?)?.colors;

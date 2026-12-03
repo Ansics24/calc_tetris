@@ -6,6 +6,7 @@ import 'package:equablocks/grid/grid.dart';
 import 'package:equablocks/layout/footer/footer.dart';
 import 'package:equablocks/layout/footer/power_up_found_animation.dart';
 import 'package:equablocks/layout/header/confirm_button.dart';
+import 'package:equablocks/l10n/resolve_game_texts.dart';
 import 'package:equablocks/layout/header/stop_button.dart';
 import 'package:equablocks/persistence/in_memory_database_service.dart';
 import 'package:equablocks/persistence/model/game_mode_name.dart';
@@ -15,6 +16,7 @@ import 'package:equablocks/screens/tutorial/tutorial_message_overlay.dart';
 import 'package:equablocks/screens/tutorial/tutorial_script.dart';
 import 'package:equablocks/screens/tutorial/tutorial_step.dart';
 import 'package:flame/components.dart';
+import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../support/recording_sound_effect_player.dart';
@@ -115,8 +117,11 @@ void _tutorialTest(
   });
 }
 
+const _retryNotice = 'Das passt noch nicht. Versuche es noch einmal!';
+
 void main() {
-  final script = tutorialScript();
+  // Tests run on a german device.
+  final script = tutorialScript(resolveGameTexts([const Locale('de')]));
 
   _tutorialTest('starts with the first message and no board yet', (
     tester,
@@ -126,6 +131,23 @@ void main() {
     expect(game.router.currentRoute.name, EquablocksGame.tutorialRoute);
     expect(_overlay(game)!.messageText.text, (script[0] as MessageStep).text);
     expect(game.descendants().whereType<Grid>(), isEmpty);
+  });
+
+  _tutorialTest('lets the first message go on with Weiter', (tester) async {
+    final game = await _pumpTutorial(tester);
+
+    expect(_overlay(game)!.continueButton.label, 'Weiter');
+  });
+
+  _tutorialTest('speaks english on an english device', (tester) async {
+    tester.platformDispatcher.localesTestValue = const [Locale('en', 'US')];
+    addTearDown(tester.platformDispatcher.clearLocalesTestValue);
+    final english = tutorialScript(resolveGameTexts([const Locale('en')]));
+
+    final game = await _pumpTutorial(tester);
+
+    expect(_overlay(game)!.messageText.text, (english[0] as MessageStep).text);
+    expect(_overlay(game)!.continueButton.label, 'Next');
   });
 
   _tutorialTest('shows the board and the hint after the first message', (
@@ -314,7 +336,7 @@ void main() {
       (script[1] as PlayStep).hint,
     );
     expect(_tutorial(game).runner.attempt, 1);
-    expect(_tutorial(game).hintText.text, TutorialGame.retryNotice);
+    expect(_tutorial(game).hintText.text, _retryNotice);
     expect(_tutorial(game).scoreKeeper.total, 0);
     // a fresh board with the prepared equation and a block ready to be moved
     final grid = _grid(game)!;
@@ -541,7 +563,7 @@ void main() {
 
       expect(_tutorial(game).runner.current, isA<CannonStep>());
       expect(_tutorial(game).runner.attempt, 1);
-      expect(_tutorial(game).hintText.text, TutorialGame.retryNotice);
+      expect(_tutorial(game).hintText.text, _retryNotice);
       expect(footer(game).cannonButton.count, 1);
       expect(footer(game).cannonButton.activeUses, isNull);
       final target = cannonStep.targets.first;

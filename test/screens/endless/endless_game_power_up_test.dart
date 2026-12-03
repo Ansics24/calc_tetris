@@ -9,6 +9,7 @@ import 'package:flame/game.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../support/test_grid.dart';
+import '../../support/texts_game.dart';
 
 class _Pumped {
   final FlameGame game;
@@ -35,7 +36,7 @@ Future<_Pumped> _pump(
   Map<PowerUpType, double>? chances,
 }) async {
   final endless = EndlessGame(powerUpFindChances: chances);
-  final game = FlameGame();
+  final game = TextsGame();
   await tester.pumpWidget(GameWidget(game: game));
   await tester.pump();
   game.add(endless);

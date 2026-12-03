@@ -1,3 +1,4 @@
+import 'package:equablocks/l10n/has_game_texts.dart';
 import 'package:equablocks/layout/header/score/count_up_animation.dart';
 import 'package:equablocks/layout/header/score/score_display_style.dart';
 import 'package:equablocks/theme/light_theme.dart';
@@ -5,7 +6,7 @@ import 'package:flame/components.dart';
 import 'package:flutter/painting.dart';
 
 /// Shows a score and counts smoothly up whenever [score] is raised.
-class ScoreDisplay extends PositionComponent {
+class ScoreDisplay extends PositionComponent with HasGameTexts {
   final ScoreDisplayStyle style;
   final CountUpAnimation _animation;
   late final BoxPainter _decorationPainter = style.decoration.createBoxPainter(
@@ -14,7 +15,8 @@ class ScoreDisplay extends PositionComponent {
   late final TextPaint _textPaint = TextPaint(style: style.textStyle);
   late final TextPaint _labelPaint = TextPaint(style: style.labelStyle);
 
-  static const String labelText = 'Punkte';
+  /// Shown above the score, in the language of the player.
+  late final String label;
 
   ScoreDisplay({
     super.size,
@@ -31,6 +33,11 @@ class ScoreDisplay extends PositionComponent {
   bool get isCountingUp => _animation.isAnimating;
 
   set score(int value) => _animation.animateTo(value);
+
+  @override
+  void onLoad() {
+    label = texts.scoreLabel;
+  }
 
   @override
   void update(double dt) {
@@ -54,7 +61,7 @@ class ScoreDisplay extends PositionComponent {
     );
     _labelPaint.render(
       canvas,
-      labelText,
+      label,
       Vector2(size.x / 2, size.y * 0.2),
       anchor: Anchor.center,
     );

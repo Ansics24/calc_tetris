@@ -1,3 +1,4 @@
+import 'package:equablocks/l10n/game_texts.dart';
 import 'package:equablocks/screens/credits/credit.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -9,29 +10,35 @@ const String fontLicenseAsset = 'assets/fonts/OFL.txt';
 const String _fontTitle = 'Fredoka';
 
 /// Makes the third party works of the game show up in the license page of
-/// Flutter. Call once before the app starts.
-void registerCreditLicenses() {
-  LicenseRegistry.addLicense(() => creditLicenses(rootBundle));
+/// Flutter, described with [texts]. Call once before the app starts.
+void registerCreditLicenses(GameTexts texts) {
+  LicenseRegistry.addLicense(() => creditLicenses(rootBundle, texts));
 }
 
-/// One license entry per credit. The entry of the font carries the full text
-/// of its license, read from [bundle].
-Stream<LicenseEntry> creditLicenses(AssetBundle bundle) async* {
-  for (final credit in credits) {
+/// One license entry per credit, described with [texts]. The entry of the
+/// font carries the full text of its license, read from [bundle].
+Stream<LicenseEntry> creditLicenses(
+  AssetBundle bundle,
+  GameTexts texts,
+) async* {
+  for (final credit in creditsFor(texts)) {
     final fullText = credit.title == _fontTitle
         ? await bundle.loadString(fontLicenseAsset)
         : null;
-    yield LicenseEntryWithLineBreaks([credit.title], _text(credit, fullText));
+    yield LicenseEntryWithLineBreaks([
+      credit.title,
+    ], _text(credit, texts, fullText));
   }
 }
 
-String _text(Credit credit, String? fullText) {
+String _text(Credit credit, GameTexts texts, String? fullText) {
+  final changes = credit.changes;
   final lines = [
     credit.usage,
-    'Urheber: ${credit.author}',
-    'Lizenz: ${credit.license} (${credit.licenseUrl})',
-    'Quelle: ${credit.sourceUrl}',
-    if (credit.changes != null) 'Änderungen: ${credit.changes}',
+    texts.creditAuthor(credit.author),
+    texts.creditLicense(credit.license, credit.licenseUrl),
+    texts.creditSource(credit.sourceUrl),
+    if (changes != null) texts.creditChanges(changes),
   ];
   return [...lines, if (fullText != null) '\n$fullText'].join('\n');
 }

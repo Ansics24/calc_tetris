@@ -1,3 +1,4 @@
+import 'package:equablocks/l10n/has_game_texts.dart';
 import 'package:equablocks/theme/light_theme.dart';
 import 'package:equablocks/theme/text_theme.dart';
 import 'package:flame/components.dart';
@@ -5,10 +6,15 @@ import 'package:flutter/material.dart';
 
 /// Temporary hint that the game is over. To be replaced by a game over
 /// screen: delete this file and its use in `EndlessGame`.
-class GameOverHint extends PositionComponent {
-  static const String message = 'Spiel vorbei!';
+class GameOverHint extends PositionComponent with HasGameTexts {
+  late final String message;
 
   GameOverHint({required super.size}) : super(priority: 1000);
+
+  @override
+  void onLoad() {
+    message = texts.gameOver;
+  }
 
   @override
   void render(Canvas canvas) {

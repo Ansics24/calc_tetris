@@ -1,20 +1,32 @@
+import 'package:equablocks/l10n/game_texts.dart';
+import 'package:equablocks/l10n/resolve_game_texts.dart';
 import 'package:equablocks/screens/credits/credit.dart';
 import 'package:equablocks/screens/credits/credit_licenses.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_test/flutter_test.dart';
 
 String _text(LicenseEntry entry) =>
     entry.paragraphs.map((paragraph) => paragraph.text).join('\n');
 
+final GameTexts _german = resolveGameTexts([const Locale('de')]);
+final GameTexts _english = resolveGameTexts([const Locale('en')]);
+
+Future<String> _textOf(String title, GameTexts texts) async {
+  final entries = await creditLicenses(rootBundle, texts).toList();
+  return _text(entries.firstWhere((entry) => entry.packages.single == title));
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   group('credit licenses', () {
+    final credits = creditsFor(_german);
     late List<LicenseEntry> entries;
 
     setUp(() async {
-      entries = await creditLicenses(rootBundle).toList();
+      entries = await creditLicenses(rootBundle, _german).toList();
     });
 
     test('has one entry per credit, named after the work', () {
@@ -50,7 +62,8 @@ void main() {
     });
 
     test('registers the entries in the license registry', () async {
-      registerCreditLicenses();
+      registerCreditLicenses(_german);
+      addTearDown(LicenseRegistry.reset);
 
       final registered = await LicenseRegistry.licenses.toList();
 
@@ -58,6 +71,38 @@ void main() {
         registered.expand((entry) => entry.packages),
         containsAll([for (final credit in credits) credit.title]),
       );
+    });
+  });
+
+  group('language of the credit licenses', () {
+    test('is german for german texts', () async {
+      final text = await _textOf('Cork', _german);
+
+      expect(text, contains('Klang bei platziertem Block'));
+      expect(text, contains('Urheber: Blender Foundation (Yo Frankie!)'));
+      expect(
+        text,
+        contains(
+          'Lizenz: CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/)',
+        ),
+      );
+      expect(text, contains('Quelle: https://opengameart.org/content/cork'));
+      expect(text, contains('Änderungen: Format in m4a konvertiert'));
+    });
+
+    test('is english for english texts', () async {
+      final text = await _textOf('Cork', _english);
+
+      expect(text, contains('Sound of a placed block'));
+      expect(text, contains('Author: Blender Foundation (Yo Frankie!)'));
+      expect(
+        text,
+        contains(
+          'License: CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/)',
+        ),
+      );
+      expect(text, contains('Source: https://opengameart.org/content/cork'));
+      expect(text, contains('Changes: Converted to m4a format'));
     });
   });
 }

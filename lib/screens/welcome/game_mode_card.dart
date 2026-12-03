@@ -1,7 +1,6 @@
 import 'package:equablocks/screens/welcome/card_button.dart';
 import 'package:equablocks/theme/text_theme.dart';
 import 'package:equablocks/theme/welcome_palette.dart';
-import 'package:equablocks/util/german_number_format.dart';
 import 'package:flutter/widgets.dart';
 
 /// Card presenting one game mode with its image, description and high score.
@@ -24,7 +23,10 @@ class GameModeCard extends StatelessWidget {
 
   /// Name of the image in the image assets, e.g. `trophy.png`.
   final String? imageName;
-  final int highScore;
+
+  /// The best score so far, already formatted for the player.
+  final String highScore;
+  final String highScoreLabel;
   final void Function()? onTap;
 
   /// Label of an optional button inside the card, e.g. to start a tutorial.
@@ -36,6 +38,7 @@ class GameModeCard extends StatelessWidget {
     required this.title,
     required this.description,
     required this.highScore,
+    required this.highScoreLabel,
     this.imageName,
     this.onTap,
     this.secondaryLabel,
@@ -133,13 +136,13 @@ class GameModeCard extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             _text(
-              'Höchstpunktzahl',
+              highScoreLabel,
               textTheme.labelMedium!,
               WelcomePalette.cardTextMuted,
             ),
             const SizedBox(height: _scoreGap),
             _text(
-              formatGermanNumber(highScore),
+              highScore,
               textTheme.displaySmall!,
               WelcomePalette.scoreValue,
             ),

@@ -1,10 +1,12 @@
+import 'package:equablocks/l10n/game_texts.dart';
 import 'package:equablocks/screens/tutorial/tutorial_step.dart';
 import 'package:equablocks/util/int_vector_2.dart';
 
 /// The size of the grid all tutorial boards use.
 final IntVector2 tutorialGridSize = IntVector2.square(11);
 
-/// The steps of the tutorial in the order the player goes through them.
+/// The steps of the tutorial in the order the player goes through them, with
+/// the given [texts].
 ///
 /// Explains: 1. moving the block, 2. rotating it, 3. horizontal equations,
 /// 4. vertical equations, 5. that more numbers and multi digit numbers earn
@@ -13,14 +15,12 @@ final IntVector2 tutorialGridSize = IntVector2.square(11);
 /// Blocks enter the grid at its upper border, and a block is moved down
 /// first and sideways afterwards, so it never has to cross the prepared
 /// blocks.
-List<TutorialStep> tutorialScript() => [
+List<TutorialStep> tutorialScript(GameTexts texts) => [
   MessageStep(
-    'Willkommen! Du bewegst die Steine mit dem Finger. '
-    'Ziehe den Stein neben die Aufgabe und tippe auf den Haken oben, '
-    'um ihn abzulegen.',
+    texts.tutorialWelcome,
   ),
   PlayStep(
-    hint: 'Ziehe den Stein hinter die 3 und tippe auf den Haken.',
+    hint: texts.tutorialMoveHint,
     gridRows: _grid({9: '..2+3'}),
     blockRows: ['=5'],
     spawnPosition: IntVector2(7, 0),
@@ -28,11 +28,10 @@ List<TutorialStep> tutorialScript() => [
     solutionRotations: 0,
   ),
   MessageStep(
-    'Sehr gut! Manche Steine passen nur gedreht. '
-    'Tippe einfach auf den Stein, dann dreht er sich.',
+    texts.tutorialRotate,
   ),
   PlayStep(
-    hint: 'Tippe auf den Stein, um ihn zu drehen, und lege ihn hinter die 4.',
+    hint: texts.tutorialRotateHint,
     gridRows: _grid({9: '..4+4'}),
     blockRows: ['8', '='],
     spawnPosition: IntVector2(8, 0),
@@ -40,16 +39,13 @@ List<TutorialStep> tutorialScript() => [
     solutionRotations: 1,
   ),
   MessageStep(
-    'Das war eine horizontale Gleichung: '
-    'Sie wird von links nach rechts gelesen und muss stimmen. '
-    'Richtig gelöste Gleichungen verschwinden.',
+    texts.tutorialHorizontal,
   ),
   MessageStep(
-    'Gleichungen funktionieren auch vertikal, '
-    'also von oben nach unten. Lege den Stein unter die Aufgabe.',
+    texts.tutorialVertical,
   ),
   PlayStep(
-    hint: 'Lege den Stein unter die 2, damit 6 - 2 = 4 entsteht.',
+    hint: texts.tutorialVerticalHint,
     gridRows: _grid({6: '.....6', 7: '.....-', 8: '.....2'}),
     blockRows: ['=', '4'],
     spawnPosition: IntVector2(8, 0),
@@ -57,11 +53,10 @@ List<TutorialStep> tutorialScript() => [
     solutionRotations: 0,
   ),
   MessageStep(
-    'Für jede gelöste Gleichung gibt es Punkte. '
-    'Je mehr Zahlen in der Gleichung stehen, desto mehr Punkte bekommst du.',
+    texts.tutorialPoints,
   ),
   PlayStep(
-    hint: 'Lege den Stein hinter die 3: Mit vier Zahlen gibt es mehr Punkte.',
+    hint: texts.tutorialPointsHint,
     gridRows: _grid({9: '.1+2+3'}),
     blockRows: ['=6'],
     spawnPosition: IntVector2(7, 0),
@@ -69,11 +64,10 @@ List<TutorialStep> tutorialScript() => [
     solutionRotations: 0,
   ),
   MessageStep(
-    'Noch mehr Punkte gibt es für mehrstellige Zahlen, '
-    'zum Beispiel für 12 oder 15.',
+    texts.tutorialMultiDigit,
   ),
   PlayStep(
-    hint: 'Lege den Stein hinter die 3: Mehrstellige Zahlen zählen extra.',
+    hint: texts.tutorialMultiDigitHint,
     gridRows: _grid({9: '.12+3'}),
     blockRows: ['=15'],
     spawnPosition: IntVector2(7, 0),
@@ -82,29 +76,25 @@ List<TutorialStep> tutorialScript() => [
     findsCannon: true,
   ),
   MessageStep(
-    'Glückwunsch, du hast eine Kanone gefunden! '
-    'Powerups kannst du beim Lösen von Gleichungen finden.',
+    texts.tutorialCannonFound,
   ),
   MessageStep(
-    'Die Kanone zerstört Steine, die schon im Feld liegen. '
-    'Sie hat mehrere Schüsse, jeder Tipp ins Feld ist einer.',
+    texts.tutorialCannonExplained,
   ),
   CannonStep(
-    hint: 'Tippe unten auf die Kanone.',
-    activeHint: 'Tippe auf die drei Steine unten.',
+    hint: texts.tutorialCannonHint,
+    activeHint: texts.tutorialCannonActiveHint,
     gridRows: _grid({10: '...7+9'}),
     blockRows: ['=5'],
     spawnPosition: IntVector2(7, 0),
     targets: [IntVector2(3, 10), IntVector2(4, 10), IntVector2(5, 10)],
   ),
   MessageStep(
-    'Sehr gut! Im Spiel bleibt die Kanone aktiv, bis alle Schüsse '
-    'verbraucht sind. Dann geht es normal weiter.',
+    texts.tutorialCannonDone,
   ),
   MessageStep(
-    'Geschafft! Jetzt kennst du alles, was du fürs Spielen brauchst. '
-    'Viel Spaß beim Endlosspiel!',
-    buttonLabel: 'Zurück zum Start',
+    texts.tutorialFinished,
+    buttonLabel: texts.tutorialBackToStart,
   ),
 ];
 

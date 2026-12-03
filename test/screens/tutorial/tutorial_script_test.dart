@@ -3,13 +3,16 @@ import 'package:equablocks/block/math/valid_equation_solution_strategy.dart';
 import 'package:equablocks/block/model/null_block.dart';
 import 'package:equablocks/block/model/single_block.dart';
 import 'package:equablocks/grid/model/grid_model.dart';
+import 'package:equablocks/l10n/resolve_game_texts.dart';
 import 'package:equablocks/screens/tutorial/scripted_block_generator.dart';
 import 'package:equablocks/screens/tutorial/tutorial_script.dart';
 import 'package:equablocks/screens/tutorial/tutorial_step.dart';
 import 'package:equablocks/util/int_vector_2.dart';
-import 'package:test/test.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_test/flutter_test.dart';
 
 import '../../block/math/sample_grids/sample_grid_from_rows.dart';
+import '../../support/fake_game_texts.dart';
 
 /// Points the player must earn in the play steps, in the order of the script.
 /// 2 points per number, multiplied by the digits of all multi digit numbers.
@@ -63,8 +66,19 @@ int _pointsAt(PlayStep step, IntVector2 position, int rotations) {
       .pointsEarned;
 }
 
+/// All texts of the script that the player reads.
+List<String> _textsOf(List<TutorialStep> script) => [
+  for (final step in script)
+    ...switch (step) {
+      MessageStep() => [step.text, ?step.buttonLabel],
+      PlayStep() => [step.hint],
+      CannonStep() => [step.hint, step.activeHint],
+    },
+];
+
 void main() {
-  final script = tutorialScript();
+  // The topic tests below look for german words.
+  final script = tutorialScript(resolveGameTexts([const Locale('de')]));
   final playSteps = script.whereType<PlayStep>().toList();
   final messages = script.whereType<MessageStep>().toList();
 
@@ -98,14 +112,37 @@ void main() {
     });
 
     test('lets the player continue and leave at the very end', () {
+      // no label of its own: the usual button that goes on
       for (final message in messages.take(messages.length - 1)) {
-        expect(message.buttonLabel, 'Weiter');
+        expect(message.buttonLabel, isNull);
       }
       expect(messages.last.buttonLabel, 'Zurück zum Start');
     });
 
     test('builds a fresh script on every call', () {
-      expect(identical(tutorialScript(), tutorialScript()), isFalse);
+      final texts = FakeGameTexts();
+
+      expect(
+        identical(tutorialScript(texts), tutorialScript(texts)),
+        isFalse,
+      );
+    });
+
+    test('takes every text from the given texts', () {
+      final texts = _textsOf(tutorialScript(FakeGameTexts()));
+
+      expect(texts, everyElement(startsWith('tutorial')));
+      expect(texts.toSet(), hasLength(texts.length));
+    });
+
+    test('has the same steps in english', () {
+      final english = tutorialScript(resolveGameTexts([const Locale('en')]));
+
+      expect(
+        english.map((step) => step.runtimeType),
+        script.map((step) => step.runtimeType),
+      );
+      expect(_textsOf(english), isNot(_textsOf(script)));
     });
   });
 

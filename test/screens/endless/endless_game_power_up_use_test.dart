@@ -12,6 +12,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../../support/recording_sound_effect_player.dart';
 import '../../support/test_grid.dart';
+import '../../support/texts_game.dart';
 
 const _inUse = PlayMode.powerUpInUse(PowerUpType.cannon);
 
@@ -33,7 +34,7 @@ Future<_Pumped> _pump(WidgetTester tester, {SoundEffectPlayer? sounds}) async {
     powerUpFindChances: {},
     soundEffectPlayer: sounds,
   );
-  final game = FlameGame();
+  final game = TextsGame();
   await tester.pumpWidget(GameWidget(game: game));
   await tester.pump();
   game.add(endless);

@@ -6,9 +6,11 @@ sealed class TutorialStep {}
 /// A pause: the text explains what happens next, the button goes on.
 class MessageStep extends TutorialStep {
   final String text;
-  final String buttonLabel;
 
-  MessageStep(this.text, {this.buttonLabel = 'Weiter'});
+  /// Label of the button; `null` for the usual button that goes on.
+  final String? buttonLabel;
+
+  MessageStep(this.text, {this.buttonLabel});
 }
 
 /// A prepared board the player has to solve.

@@ -1,7 +1,10 @@
+import 'package:equablocks/l10n/has_game_texts.dart';
 import 'package:equablocks/screens/stopgame/stop_game_dialog.dart';
 import 'package:flame/components.dart';
 import 'package:flame/events.dart';
-import 'package:test/test.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../../support/pump_with_texts.dart';
 
 StopGameDialog _dialog({
   void Function()? onConfirm,
@@ -12,40 +15,61 @@ StopGameDialog _dialog({
   onCancel: onCancel ?? () {},
 );
 
+/// The dialog takes its texts from the tree, so it builds its parts only
+/// once it is mounted.
+Future<StopGameDialog> _pumpDialog(
+  WidgetTester tester, {
+  void Function()? onConfirm,
+  void Function()? onCancel,
+}) => pumpWithTexts(
+  tester,
+  _dialog(onConfirm: onConfirm, onCancel: onCancel),
+);
+
 void main() {
-  test('asks in german whether the game should really end', () {
-    expect(_dialog().messageText.text, 'Spiel wirklich beenden?');
+  testWidgets('asks in the language of the player whether the game should '
+      'really end', (tester) async {
+    final dialog = await _pumpDialog(tester);
+
+    expect(dialog, isA<HasGameTexts>());
+    expect(dialog.messageText.text, 'stopGameQuestion');
   });
 
-  test('offers Ja and Nein', () {
-    final dialog = _dialog();
+  testWidgets('offers yes and no in the language of the player', (
+    tester,
+  ) async {
+    final dialog = await _pumpDialog(tester);
 
-    expect(dialog.yesButton.label, 'Ja');
-    expect(dialog.noButton.label, 'Nein');
+    expect(dialog.yesButton.label, 'yes');
+    expect(dialog.noButton.label, 'no');
   });
 
-  test('places the buttons side by side below the message', () {
-    final dialog = _dialog();
+  testWidgets('places the buttons side by side below the message', (
+    tester,
+  ) async {
+    final dialog = await _pumpDialog(tester);
 
     expect(dialog.yesButton.y, dialog.noButton.y);
     expect(dialog.yesButton.x, lessThan(dialog.noButton.x));
     expect(dialog.yesButton.y, greaterThan(dialog.messageText.y));
   });
 
-  test('keeps the buttons inside the dialog size', () {
-    final dialog = _dialog();
+  testWidgets('keeps the buttons inside the dialog size', (tester) async {
+    final dialog = await _pumpDialog(tester);
 
     for (final button in [dialog.yesButton, dialog.noButton]) {
       expect(button.x, greaterThanOrEqualTo(0));
+      expect(button.y, greaterThanOrEqualTo(0));
       expect(button.x + button.width, lessThanOrEqualTo(400));
       expect(button.y + button.height, lessThanOrEqualTo(800));
     }
   });
 
-  test('confirms when Ja is pressed', () {
+  testWidgets('confirms when yes is pressed', (tester) async {
     var confirmed = 0;
     var cancelled = 0;
-    final dialog = _dialog(
+    final dialog = await _pumpDialog(
+      tester,
       onConfirm: () => confirmed++,
       onCancel: () => cancelled++,
     );
@@ -56,10 +80,11 @@ void main() {
     expect(cancelled, 0);
   });
 
-  test('cancels when Nein is pressed', () {
+  testWidgets('cancels when no is pressed', (tester) async {
     var confirmed = 0;
     var cancelled = 0;
-    final dialog = _dialog(
+    final dialog = await _pumpDialog(
+      tester,
       onConfirm: () => confirmed++,
       onCancel: () => cancelled++,
     );

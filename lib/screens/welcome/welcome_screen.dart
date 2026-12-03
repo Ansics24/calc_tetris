@@ -1,6 +1,7 @@
 import 'dart:developer' as dev;
 
 import 'package:equablocks/audio/music_player.dart';
+import 'package:equablocks/l10n/game_texts.dart';
 import 'package:equablocks/persistence/database_service.dart';
 import 'package:equablocks/persistence/in_memory_database_service.dart';
 import 'package:equablocks/persistence/model/game_mode_name.dart';
@@ -15,11 +16,9 @@ import 'package:flutter/widgets.dart';
 class WelcomeScreen extends StatefulWidget {
   static const Key skyKey = Key('welcome-sky');
   static const String gameName = 'Equablocks';
-  static const String creditsLabel = 'Lizenzen';
   static const String musicFile = 'welcome.m4a';
-  static const String endlessDescription =
-      'Löse Gleichungen, sammle Punkte und verbessere deinen persönlichen Highscore.';
 
+  final GameTexts texts;
   final DatabaseService? databaseService;
   final MusicPlayer? musicPlayer;
   final void Function()? onStartEndless;
@@ -28,6 +27,7 @@ class WelcomeScreen extends StatefulWidget {
 
   const WelcomeScreen({
     super.key,
+    required this.texts,
     this.databaseService,
     this.musicPlayer,
     this.onStartEndless,
@@ -56,6 +56,8 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
       widget.musicPlayer ?? SilentMusicPlayer();
 
   int _endlessHighScore = 0;
+
+  GameTexts get _texts => widget.texts;
 
   @override
   void initState() {
@@ -143,12 +145,13 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
           ),
           const SizedBox(height: _gap),
           GameModeCard(
-            title: 'Endlosspiel',
-            description: WelcomeScreen.endlessDescription,
-            highScore: _endlessHighScore,
+            title: _texts.endlessTitle,
+            description: _texts.endlessDescription,
+            highScore: _texts.formatNumber(_endlessHighScore),
+            highScoreLabel: _texts.highScoreLabel,
             imageName: 'trophy.png',
             onTap: widget.onStartEndless,
-            secondaryLabel: 'Tutorial',
+            secondaryLabel: _texts.tutorialButton,
             onSecondaryTap: widget.onStartTutorial,
           ),
           const SizedBox(height: _gap),
@@ -159,7 +162,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
               child: Padding(
                 padding: const EdgeInsets.all(12),
                 child: Text(
-                  WelcomeScreen.creditsLabel,
+                  _texts.creditsLabel,
                   style: textTheme.labelLarge!.copyWith(
                     inherit: false,
                     color: WelcomePalette.cardText,

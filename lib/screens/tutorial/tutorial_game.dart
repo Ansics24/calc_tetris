@@ -14,6 +14,7 @@ import 'package:equablocks/grid/grid_round_listener.dart';
 import 'package:equablocks/grid/power_up_found_listener.dart';
 import 'package:equablocks/grid/power_up_used_listener.dart';
 import 'package:equablocks/grid/queries/grid_content_holder.dart';
+import 'package:equablocks/l10n/has_game_texts.dart';
 import 'package:equablocks/layout/footer/footer.dart';
 import 'package:equablocks/layout/footer/power_up_found_animation.dart';
 import 'package:equablocks/layout/footer/power_up_handler.dart';
@@ -36,6 +37,7 @@ import 'package:flame/components.dart';
 /// Explains the game with prepared boards. Its points are counted on its own
 /// and never saved, so they can not reach the highscore.
 class TutorialGame extends PositionComponent
+    with HasGameTexts
     implements GridRoundListener, PowerUpFoundListener, PowerUpUsedListener {
   /// Pause after the score has counted up, so the player sees the result.
   static const double _afterCountUpPause = 0.5;
@@ -43,14 +45,16 @@ class TutorialGame extends PositionComponent
   /// Pause after the last shot, so the player sees the blocks break apart.
   static const double _afterShotsPause = 1;
 
-  static const String retryNotice =
-      'Das passt noch nicht. Versuche es noch einmal!';
-
   /// Called when the player leaves the tutorial.
   final void Function()? onQuit;
 
   final ScoreKeeper scoreKeeper;
   final SoundEffectPlayer _soundEffectPlayer;
+
+  /// Steps to go through instead of the [tutorialScript].
+  final List<TutorialStep>? _steps;
+
+  /// Exists once the tutorial is loaded, as the script needs the texts.
   late final TutorialRunner runner;
 
   final SkyBackground background = SkyBackground();
@@ -88,11 +92,14 @@ class TutorialGame extends PositionComponent
     this.onQuit,
     ScoreKeeper? scoreKeeper,
     SoundEffectPlayer? soundEffectPlayer,
-    List<TutorialStep>? steps,
+    this._steps,
   }) : scoreKeeper = scoreKeeper ?? ScoreKeeper(),
-       _soundEffectPlayer = soundEffectPlayer ?? SilentSoundEffectPlayer() {
+       _soundEffectPlayer = soundEffectPlayer ?? SilentSoundEffectPlayer();
+
+  @override
+  void onLoad() {
     runner = TutorialRunner(
-      steps: steps ?? tutorialScript(),
+      steps: _steps ?? tutorialScript(texts),
       onFinished: () => onQuit?.call(),
     );
   }
@@ -214,7 +221,7 @@ class TutorialGame extends PositionComponent
         _addStepComponent(
           TutorialMessageOverlay(
             text: step.text,
-            buttonLabel: step.buttonLabel,
+            buttonLabel: step.buttonLabel ?? texts.tutorialNext,
             size: size.clone(),
             onContinue: runner.continueFromMessage,
           ),
@@ -223,7 +230,7 @@ class TutorialGame extends PositionComponent
         if (step.findsCannon) {
           _requireFooter();
         }
-        hintText.text = runner.attempt > 0 ? retryNotice : step.hint;
+        hintText.text = runner.attempt > 0 ? texts.tutorialRetry : step.hint;
         _showBoard(
           gridRows: step.gridRows,
           blockRows: step.blockRows,
@@ -238,7 +245,7 @@ class TutorialGame extends PositionComponent
   void _showCannonStep(CannonStep step) {
     final footer = _requireFooter();
     footer.cannonButton.count = 1;
-    hintText.text = runner.attempt > 0 ? retryNotice : step.hint;
+    hintText.text = runner.attempt > 0 ? texts.tutorialRetry : step.hint;
     final gridController = _showBoard(
       gridRows: step.gridRows,
       blockRows: step.blockRows,

@@ -1,6 +1,8 @@
 import 'dart:async';
 
 import 'package:equablocks/block/math/scoring/score_keeper.dart';
+import 'package:equablocks/l10n/game_texts.dart';
+import 'package:equablocks/l10n/game_texts_scope.dart';
 import 'package:equablocks/layout/header/stop_button.dart';
 import 'package:equablocks/persistence/database_service.dart';
 import 'package:equablocks/persistence/in_memory_database_service.dart';
@@ -10,6 +12,8 @@ import 'package:equablocks/screens/endless/endless_game.dart';
 import 'package:equablocks/screens/stopgame/stop_game_dialog.dart';
 import 'package:flame/game.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import '../../support/fake_game_texts.dart';
 
 /// Saving does not finish until the test says so.
 class _SlowDatabaseService implements DatabaseService {
@@ -27,8 +31,12 @@ class _SlowDatabaseService implements DatabaseService {
       _saving.future;
 }
 
-class _Host extends FlameGame {
+/// Offers texts like the real game does, so the stop dialog can ask.
+class _Host extends FlameGame implements GameTextsScope {
   final EndlessGame endless;
+
+  @override
+  final GameTexts texts = FakeGameTexts();
 
   _Host(this.endless);
 

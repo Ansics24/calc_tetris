@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:equablocks/block/math/math_single_block_component_factory.dart';
 import 'package:equablocks/block/math/seed/spawn_origin.dart';
 import 'package:equablocks/block/model/single_block.dart';
+import 'package:equablocks/l10n/has_game_texts.dart';
 import 'package:equablocks/layout/header/next_block_display_style.dart';
 import 'package:equablocks/theme/light_theme.dart';
 import 'package:flame/components.dart';
@@ -10,9 +11,10 @@ import 'package:flutter/painting.dart';
 
 /// Shows the upcoming compound block, a bit smaller than it will be in the
 /// grid.
-class NextBlockDisplay extends PositionComponent implements SpawnOrigin {
+class NextBlockDisplay extends PositionComponent
+    with HasGameTexts
+    implements SpawnOrigin {
   static const double previewScale = 0.8;
-  static const String labelText = 'Nächster Stein';
 
   /// Edge length of a cell as it is in the grid, i.e. before scaling.
   final double _gridCellSize;
@@ -40,7 +42,7 @@ class NextBlockDisplay extends PositionComponent implements SpawnOrigin {
   FutureOr<void> onLoad() {
     add(
       TextComponent(
-        text: labelText,
+        text: texts.nextBlockLabel,
         textRenderer: TextPaint(
           style: style.labelStyle,
         ),

@@ -1,9 +1,11 @@
 import 'package:equablocks/equablocks_app.dart';
 import 'package:equablocks/equablocks_game.dart';
+import 'package:equablocks/l10n/resolve_game_texts.dart';
 import 'package:equablocks/screens/credits/credit_licenses.dart';
-import 'package:equablocks/screens/welcome/welcome_screen.dart';
 import 'package:flame/game.dart';
-import 'package:flutter/material.dart' show LicensePage, MaterialLocalizations;
+import 'package:flutter/material.dart'
+    show LicensePage, MaterialApp, MaterialLocalizations;
+import 'package:flutter/foundation.dart' show LicenseRegistry;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -39,7 +41,8 @@ void main() {
   testWidgets('shows the licenses in german when the credits link is tapped', (
     tester,
   ) async {
-    registerCreditLicenses();
+    registerCreditLicenses(resolveGameTexts([const Locale('de')]));
+    addTearDown(LicenseRegistry.reset);
     tester.view.devicePixelRatio = 1;
     tester.view.physicalSize = const Size(400, 800);
     addTearDown(tester.view.reset);
@@ -47,7 +50,7 @@ void main() {
     await tester.pump();
     await tester.pump();
 
-    final link = find.text(WelcomeScreen.creditsLabel);
+    final link = find.text('Lizenzen');
     await tester.ensureVisible(link);
     await tester.tap(link);
     await tester.pump();
@@ -59,6 +62,49 @@ void main() {
     final localizations = MaterialLocalizations.of(tester.element(page));
     expect(localizations.licensesPageTitle, 'Lizenzen');
     expect(find.text('Puzzle Menu'), findsOneWidget);
+  });
+
+  testWidgets('follows the language of the device for german and english', (
+    tester,
+  ) async {
+    await tester.pumpWidget(EquablocksApp(game: EquablocksGame()));
+    await tester.pump();
+
+    final app = tester.widget<MaterialApp>(find.byType(MaterialApp));
+    expect(app.locale, isNull);
+    expect(
+      app.supportedLocales.map((l) => l.languageCode),
+      containsAll(['de', 'en']),
+    );
+
+    await tester.pump(const Duration(seconds: 1));
+  });
+
+  testWidgets('shows the licenses in english on an english device', (
+    tester,
+  ) async {
+    tester.platformDispatcher.localesTestValue = const [Locale('en', 'US')];
+    addTearDown(tester.platformDispatcher.clearLocalesTestValue);
+    registerCreditLicenses(resolveGameTexts([const Locale('en')]));
+    addTearDown(LicenseRegistry.reset);
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(400, 800);
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(EquablocksApp(game: EquablocksGame()));
+    await tester.pump();
+    await tester.pump();
+
+    final link = find.text('Licenses');
+    await tester.ensureVisible(link);
+    await tester.tap(link);
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pump(const Duration(seconds: 1));
+
+    final page = find.byType(LicensePage);
+    expect(page, findsOneWidget);
+    final localizations = MaterialLocalizations.of(tester.element(page));
+    expect(localizations.licensesPageTitle, 'Licenses');
   });
 
   testWidgets('starts its own game when none is given', (tester) async {

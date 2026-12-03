@@ -1,4 +1,6 @@
 import 'package:equablocks/audio/music_player.dart';
+import 'package:equablocks/l10n/game_texts.dart';
+import 'package:equablocks/l10n/resolve_game_texts.dart';
 import 'package:equablocks/persistence/database_service.dart';
 import 'package:equablocks/persistence/in_memory_database_service.dart';
 import 'package:equablocks/persistence/model/game_mode.dart';
@@ -24,8 +26,12 @@ class _FailingDatabaseService implements DatabaseService {
       Future.error(StateError('database is broken'));
 }
 
+final GameTexts _german = resolveGameTexts([const Locale('de')]);
+final GameTexts _english = resolveGameTexts([const Locale('en')]);
+
 Future<void> _pumpScreen(
   WidgetTester tester, {
+  GameTexts? texts,
   Size size = const Size(400, 800),
   DatabaseService? databaseService,
   MusicPlayer? musicPlayer,
@@ -39,6 +45,7 @@ Future<void> _pumpScreen(
     MaterialApp(
       home: Scaffold(
         body: WelcomeScreen(
+          texts: texts ?? _german,
           databaseService: databaseService,
           musicPlayer: musicPlayer,
           onStartEndless: onStart,
@@ -63,6 +70,7 @@ void main() {
   _buttonTests();
   _highScoreTests();
   _musicTests();
+  _languageTests();
 }
 
 void _layoutTests() {
@@ -89,7 +97,13 @@ void _layoutTests() {
 
     expect(find.byType(GameModeCard), findsOneWidget);
     expect(find.text('Endlosspiel'), findsOneWidget);
-    expect(find.text(WelcomeScreen.endlessDescription), findsOneWidget);
+    expect(
+      find.text(
+        'Löse Gleichungen, sammle Punkte und verbessere deinen persönlichen '
+        'Highscore.',
+      ),
+      findsOneWidget,
+    );
   });
 
   testWidgets('covers the whole screen with the sky', (tester) async {
@@ -262,6 +276,53 @@ void _musicTests() {
       await tester.pumpWidget(const SizedBox());
 
       expect(tester.takeException(), isNull);
+    });
+  });
+}
+
+void _languageTests() {
+  group('language', () {
+    testWidgets('shows all texts in german for german texts', (tester) async {
+      final service = InMemoryDatabaseService();
+      await service.saveHighscoreIfHigher(GameModeName.endless, 4711);
+
+      await _pumpScreen(tester, texts: _german, databaseService: service);
+
+      expect(find.text('Endlosspiel'), findsOneWidget);
+      expect(find.text('Tutorial'), findsOneWidget);
+      expect(find.text('Höchstpunktzahl'), findsOneWidget);
+      expect(find.text('4.711'), findsOneWidget);
+      expect(find.text('Lizenzen'), findsOneWidget);
+    });
+
+    testWidgets('shows all texts in english for english texts', (
+      tester,
+    ) async {
+      final service = InMemoryDatabaseService();
+      await service.saveHighscoreIfHigher(GameModeName.endless, 4711);
+
+      await _pumpScreen(tester, texts: _english, databaseService: service);
+
+      expect(find.text('Endless'), findsOneWidget);
+      expect(
+        find.text(
+          'Solve equations, collect points and beat your personal high '
+          'score.',
+        ),
+        findsOneWidget,
+      );
+      expect(find.text('Tutorial'), findsOneWidget);
+      expect(find.text('High score'), findsOneWidget);
+      expect(find.text('4,711'), findsOneWidget);
+      expect(find.text('Licenses'), findsOneWidget);
+    });
+
+    testWidgets('keeps the name of the game in every language', (
+      tester,
+    ) async {
+      await _pumpScreen(tester, texts: _english);
+
+      expect(find.text('Equablocks'), findsOneWidget);
     });
   });
 }

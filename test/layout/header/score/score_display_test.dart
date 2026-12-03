@@ -4,7 +4,9 @@ import 'package:equablocks/layout/header/score/score_display.dart';
 import 'package:equablocks/layout/header/score/score_display_style.dart';
 import 'package:flame/components.dart';
 import 'package:flutter/material.dart';
-import 'package:test/test.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../../../support/pump_with_texts.dart';
 
 void main() {
   test('shows 0 initially', () {
@@ -50,19 +52,25 @@ void main() {
     });
   });
 
-  test('renders with a custom decoration and text style', () {
-    final display = ScoreDisplay(
-      size: Vector2(200, 50),
-      style: ScoreDisplayStyle(
-        decoration: BoxDecoration(
-          color: Colors.black,
-          border: Border.all(color: Colors.amber, width: 3),
-          borderRadius: BorderRadius.circular(8),
+  testWidgets('renders with a custom decoration and text style', (
+    tester,
+  ) async {
+    final display = await pumpWithTexts(
+      tester,
+      ScoreDisplay(
+        size: Vector2(200, 50),
+        style: ScoreDisplayStyle(
+          decoration: BoxDecoration(
+            color: Colors.black,
+            border: Border.all(color: Colors.amber, width: 3),
+            borderRadius: BorderRadius.circular(8),
+          ),
+          textStyle: const TextStyle(fontSize: 24, color: Colors.white),
+          labelStyle: const TextStyle(fontSize: 12, color: Colors.white),
         ),
-        textStyle: const TextStyle(fontSize: 24, color: Colors.white),
-        labelStyle: const TextStyle(fontSize: 12, color: Colors.white),
       ),
-    )..score = 10;
+    );
+    display.score = 10;
     display.update(2.0);
 
     expect(

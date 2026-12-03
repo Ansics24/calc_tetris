@@ -8,14 +8,11 @@ import 'package:flutter/material.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  registerCreditLicenses();
-  runApp(
-    EquablocksApp(
-      game: EquablocksGame(
-        databaseService: SqliteDatabaseService(),
-        musicPlayer: FlameMusicPlayer(),
-        soundEffectPlayer: FlameSoundEffectPlayer(),
-      ),
-    ),
+  final game = EquablocksGame(
+    databaseService: SqliteDatabaseService(),
+    musicPlayer: FlameMusicPlayer(),
+    soundEffectPlayer: FlameSoundEffectPlayer(),
   );
+  registerCreditLicenses(game.texts);
+  runApp(EquablocksApp(game: game));
 }

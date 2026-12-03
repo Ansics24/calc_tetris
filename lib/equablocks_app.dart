@@ -1,4 +1,5 @@
 import 'package:equablocks/equablocks_game.dart';
+import 'package:equablocks/l10n/resolve_game_texts.dart';
 import 'package:flame/game.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -18,8 +19,7 @@ class EquablocksApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      locale: const Locale('de'),
-      supportedLocales: const [Locale('de')],
+      supportedLocales: supportedGameLocales,
       localizationsDelegates: const [
         GlobalMaterialLocalizations.delegate,
         GlobalWidgetsLocalizations.delegate,

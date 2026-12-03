@@ -1,9 +1,12 @@
 import 'package:equablocks/block/math/model/math_number_block.dart';
 import 'package:equablocks/block/math/model/math_single_block.dart';
 import 'package:equablocks/block/model/null_block.dart';
+import 'package:equablocks/l10n/has_game_texts.dart';
 import 'package:equablocks/layout/header/next_block_display.dart';
 import 'package:flame/components.dart';
-import 'package:test/test.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../../support/pump_with_texts.dart';
 
 List<List<MathSingleBlock>> _model(int width, int height) => List.generate(
   width,
@@ -15,8 +18,21 @@ void main() {
     expect(NextBlockDisplay.previewScale, 0.8);
   });
 
-  test('is labeled in german', () {
-    expect(NextBlockDisplay.labelText, 'Nächster Stein');
+  testWidgets('is labeled in the language of the player', (tester) async {
+    final display = await pumpWithTexts(
+      tester,
+      NextBlockDisplay(
+        cellSize: 50,
+        model: _model(1, 1),
+        size: Vector2(200, 100),
+      ),
+    );
+
+    expect(display, isA<HasGameTexts>());
+    expect(
+      display.children.whereType<TextComponent>().single.text,
+      'nextBlockLabel',
+    );
   });
 
   test('a cell is 80 percent as big as a cell in the grid', () {

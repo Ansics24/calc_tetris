@@ -1,0 +1,190 @@
+{
+  "@@locale": "de",
+  "gameOver": "Spiel vorbei!",
+  "@gameOver": {
+    "description": "Shown when no further block fits into the grid."
+  },
+  "stopGameQuestion": "Spiel wirklich beenden?",
+  "@stopGameQuestion": {
+    "description": "Question of the dialog shown when the player presses the stop button during a game."
+  },
+  "yes": "Ja",
+  "@yes": {
+    "description": "Button that answers a question of a dialog with yes."
+  },
+  "no": "Nein",
+  "@no": {
+    "description": "Button that answers a question of a dialog with no."
+  },
+  "scoreLabel": "Punkte",
+  "@scoreLabel": {
+    "description": "Label above the score of the running game in the header."
+  },
+  "nextBlockLabel": "Nächster Stein",
+  "@nextBlockLabel": {
+    "description": "Label of the header box that previews the block coming next."
+  },
+  "endlessTitle": "Endlosspiel",
+  "@endlessTitle": {
+    "description": "Title of the card on the welcome screen that starts the endless game."
+  },
+  "endlessDescription": "Löse Gleichungen, sammle Punkte und verbessere deinen persönlichen Highscore.",
+  "@endlessDescription": {
+    "description": "Description of the endless game on its card on the welcome screen."
+  },
+  "tutorialButton": "Tutorial",
+  "@tutorialButton": {
+    "description": "Button on the endless game card that starts the tutorial."
+  },
+  "highScoreLabel": "Höchstpunktzahl",
+  "@highScoreLabel": {
+    "description": "Label above the best score reached so far in a game mode."
+  },
+  "creditsLabel": "Lizenzen",
+  "@creditsLabel": {
+    "description": "Link on the welcome screen to the licenses of the used fonts, music and sounds."
+  },
+  "tutorialWelcome": "Willkommen! Du bewegst die Steine mit dem Finger. Ziehe den Stein neben die Aufgabe und tippe auf den Haken oben, um ihn abzulegen.",
+  "@tutorialWelcome": {
+    "description": "Tutorial: first message, explains moving and putting down a block."
+  },
+  "tutorialMoveHint": "Ziehe den Stein hinter die 3 und tippe auf den Haken.",
+  "@tutorialMoveHint": {
+    "description": "Tutorial: hint while the player moves the first block. The board shows 2+3 and the block =5."
+  },
+  "tutorialRotate": "Sehr gut! Manche Steine passen nur gedreht. Tippe einfach auf den Stein, dann dreht er sich.",
+  "@tutorialRotate": {
+    "description": "Tutorial: message that explains rotating a block."
+  },
+  "tutorialRotateHint": "Tippe auf den Stein, um ihn zu drehen, und lege ihn hinter die 4.",
+  "@tutorialRotateHint": {
+    "description": "Tutorial: hint while the player rotates the block. The board shows 4+4."
+  },
+  "tutorialHorizontal": "Das war eine horizontale Gleichung: Sie wird von links nach rechts gelesen und muss stimmen. Richtig gelöste Gleichungen verschwinden.",
+  "@tutorialHorizontal": {
+    "description": "Tutorial: message that explains horizontal equations."
+  },
+  "tutorialVertical": "Gleichungen funktionieren auch vertikal, also von oben nach unten. Lege den Stein unter die Aufgabe.",
+  "@tutorialVertical": {
+    "description": "Tutorial: message that explains vertical equations."
+  },
+  "tutorialVerticalHint": "Lege den Stein unter die 2, damit 6 - 2 = 4 entsteht.",
+  "@tutorialVerticalHint": {
+    "description": "Tutorial: hint while the player builds a vertical equation."
+  },
+  "tutorialPoints": "Für jede gelöste Gleichung gibt es Punkte. Je mehr Zahlen in der Gleichung stehen, desto mehr Punkte bekommst du.",
+  "@tutorialPoints": {
+    "description": "Tutorial: message that explains points for more numbers."
+  },
+  "tutorialPointsHint": "Lege den Stein hinter die 3: Mit vier Zahlen gibt es mehr Punkte.",
+  "@tutorialPointsHint": {
+    "description": "Tutorial: hint while the player builds 1+2+3=6."
+  },
+  "tutorialMultiDigit": "Noch mehr Punkte gibt es für mehrstellige Zahlen, zum Beispiel für 12 oder 15.",
+  "@tutorialMultiDigit": {
+    "description": "Tutorial: message that explains extra points for multi-digit numbers."
+  },
+  "tutorialMultiDigitHint": "Lege den Stein hinter die 3: Mehrstellige Zahlen zählen extra.",
+  "@tutorialMultiDigitHint": {
+    "description": "Tutorial: hint while the player builds 12+3=15."
+  },
+  "tutorialCannonFound": "Glückwunsch, du hast eine Kanone gefunden! Powerups kannst du beim Lösen von Gleichungen finden.",
+  "@tutorialCannonFound": {
+    "description": "Tutorial: message after the player found the cannon power-up."
+  },
+  "tutorialCannonExplained": "Die Kanone zerstört Steine, die schon im Feld liegen. Sie hat mehrere Schüsse, jeder Tipp ins Feld ist einer.",
+  "@tutorialCannonExplained": {
+    "description": "Tutorial: message that explains the cannon."
+  },
+  "tutorialCannonHint": "Tippe unten auf die Kanone.",
+  "@tutorialCannonHint": {
+    "description": "Tutorial: hint to activate the cannon in the footer."
+  },
+  "tutorialCannonActiveHint": "Tippe auf die drei Steine unten.",
+  "@tutorialCannonActiveHint": {
+    "description": "Tutorial: hint to shoot the three blocks once the cannon is active."
+  },
+  "tutorialCannonDone": "Sehr gut! Im Spiel bleibt die Kanone aktiv, bis alle Schüsse verbraucht sind. Dann geht es normal weiter.",
+  "@tutorialCannonDone": {
+    "description": "Tutorial: message after the player used the cannon."
+  },
+  "tutorialFinished": "Geschafft! Jetzt kennst du alles, was du fürs Spielen brauchst. Viel Spaß beim Endlosspiel!",
+  "@tutorialFinished": {
+    "description": "Tutorial: last message."
+  },
+  "tutorialNext": "Weiter",
+  "@tutorialNext": {
+    "description": "Tutorial: button of a message that goes on to the next step."
+  },
+  "tutorialBackToStart": "Zurück zum Start",
+  "@tutorialBackToStart": {
+    "description": "Tutorial: button of the last message that leads back to the welcome screen."
+  },
+  "tutorialRetry": "Das passt noch nicht. Versuche es noch einmal!",
+  "@tutorialRetry": {
+    "description": "Tutorial: hint after the player put a block down that solves nothing."
+  },
+  "creditUsageFont": "Schriftart des Spiels",
+  "@creditUsageFont": {
+    "description": "Licenses page: where the font is used."
+  },
+  "creditUsageWelcomeMusic": "Musik im Startbildschirm",
+  "@creditUsageWelcomeMusic": {
+    "description": "Licenses page: where the music is used."
+  },
+  "creditUsageSolvedSound": "Klang bei gelöster Gleichung",
+  "@creditUsageSolvedSound": {
+    "description": "Licenses page: where the bell sound is used."
+  },
+  "creditUsagePlacedSound": "Klang bei platziertem Block",
+  "@creditUsagePlacedSound": {
+    "description": "Licenses page: where the cork sound is used."
+  },
+  "creditUsageCannonSound": "Klang der Kanone",
+  "@creditUsageCannonSound": {
+    "description": "Licenses page: where the gun sound is used."
+  },
+  "creditChangeConvertedToM4a": "Format in m4a konvertiert",
+  "@creditChangeConvertedToM4a": {
+    "description": "Licenses page: what was changed on an audio file."
+  },
+  "creditAuthor": "Urheber: {author}",
+  "@creditAuthor": {
+    "description": "Licenses page: line naming the author of a work.",
+    "placeholders": {
+      "author": {
+        "type": "String"
+      }
+    }
+  },
+  "creditLicense": "Lizenz: {license} ({url})",
+  "@creditLicense": {
+    "description": "Licenses page: line naming the license of a work and a link to its text.",
+    "placeholders": {
+      "license": {
+        "type": "String"
+      },
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "creditSource": "Quelle: {url}",
+  "@creditSource": {
+    "description": "Licenses page: line with the link to the page the work was taken from.",
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "creditChanges": "Änderungen: {changes}",
+  "@creditChanges": {
+    "description": "Licenses page: line telling what was changed on a work.",
+    "placeholders": {
+      "changes": {
+        "type": "String"
+      }
+    }
+  }
+}

@@ -1,9 +1,12 @@
+import 'package:equablocks/l10n/has_game_texts.dart';
 import 'package:equablocks/layout/header/score/score_display.dart';
 import 'package:equablocks/layout/header/score/score_display_style.dart';
 import 'package:equablocks/theme/light_theme.dart';
 import 'package:flame/components.dart';
 import 'package:flutter/material.dart';
-import 'package:test/test.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../../../support/pump_with_texts.dart';
 
 void main() {
   group('ScoreDisplayStyle.fromColorScheme', () {
@@ -41,8 +44,14 @@ void main() {
   });
 
   group('ScoreDisplay label', () {
-    test('is labelled in german', () {
-      expect(ScoreDisplay.labelText, 'Punkte');
+    testWidgets('is labelled in the language of the player', (tester) async {
+      final display = await pumpWithTexts(
+        tester,
+        ScoreDisplay(size: Vector2(200, 80)),
+      );
+
+      expect(display, isA<HasGameTexts>());
+      expect(display.label, 'scoreLabel');
     });
 
     test('renders with label without error', () {

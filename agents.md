@@ -10,7 +10,7 @@
 * TDD: Always write tests first and show them to me before continuing
 * Run `flutter test` to verify all tests pass
 * Code, names and comments: Everything in english
-* The game interface is in german language
+* Player-visible texts come from `lib/l10n/arb` (German template, English fallback). Components get them via `HasGameTexts`.
 * Run `dart analyze` when finished and fix any issues
 * Ask before changing the directory layout
 
@@ -30,3 +30,4 @@
 `grid` contains the grid and behavours how blocks behave in grids
 `screens` root components the user can navigate through
 `persistence` Persistence of the game containing the datamodel in the `model` subfolder
+`l10n` texts the player can see in the language of the device (`GameTexts`); ARB files in `arb`, generated code in `generated`

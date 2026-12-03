@@ -9,10 +9,13 @@ import '../../support/load_game_font.dart';
 
 const _description = 'Lorem ipsum dolor sit amet';
 
+/// The card shows whatever label it gets; the language is up to its user.
+const _highScoreLabel = 'Höchstpunktzahl';
+
 Future<void> _pumpCard(
   WidgetTester tester, {
   String description = _description,
-  int highScore = 0,
+  String highScore = '0',
   double width = 360,
   void Function()? onTap,
   String? secondaryLabel,
@@ -28,6 +31,7 @@ Future<void> _pumpCard(
             title: 'Endlosspiel',
             description: description,
             highScore: highScore,
+            highScoreLabel: _highScoreLabel,
             onTap: onTap,
             secondaryLabel: secondaryLabel,
             onSecondaryTap: onSecondaryTap,
@@ -74,12 +78,12 @@ void _contentTests() {
     expect(find.text(_description), findsOneWidget);
   });
 
-  testWidgets('shows the high score with german thousands separator', (
+  testWidgets('shows the high score and its label as they are given', (
     tester,
   ) async {
-    await _pumpCard(tester, highScore: 12540);
+    await _pumpCard(tester, highScore: '12.540');
 
-    expect(find.text('Höchstpunktzahl'), findsOneWidget);
+    expect(find.text(_highScoreLabel), findsOneWidget);
     expect(find.text('12.540'), findsOneWidget);
   });
 
@@ -149,7 +153,7 @@ void _layoutTests() {
       expect(title.height, lessThan(40));
       expect(
         title.right,
-        lessThanOrEqualTo(_text(tester, 'Höchstpunktzahl').left),
+        lessThanOrEqualTo(_text(tester, _highScoreLabel).left),
       );
     });
 
@@ -185,8 +189,8 @@ void _layoutTests() {
     testWidgets('puts the high score below its label, both centered', (
       tester,
     ) async {
-      await _pumpCard(tester, highScore: 12540);
-      final label = _text(tester, 'Höchstpunktzahl');
+      await _pumpCard(tester, highScore: '12.540');
+      final label = _text(tester, _highScoreLabel);
       final value = _text(tester, '12.540');
 
       expect(value.top, greaterThanOrEqualTo(label.bottom));
@@ -249,7 +253,7 @@ void _secondaryButtonTests() {
     });
 
     testWidgets('sits below the high score, inside the card', (tester) async {
-      await _pumpCard(tester, highScore: 12540, secondaryLabel: 'Tutorial');
+      await _pumpCard(tester, highScore: '12.540', secondaryLabel: 'Tutorial');
       final button = tester.getRect(find.byType(CardButton));
 
       expect(
@@ -299,7 +303,7 @@ void _friendlyLookTests() {
     testWidgets('uses the colors of the welcome palette for the texts', (
       tester,
     ) async {
-      await _pumpCard(tester, highScore: 7);
+      await _pumpCard(tester, highScore: '7');
 
       expect(
         _styleOf(tester, 'Endlosspiel').color,
@@ -307,18 +311,18 @@ void _friendlyLookTests() {
       );
       expect(_styleOf(tester, _description).color, WelcomePalette.cardText);
       expect(
-        _styleOf(tester, 'Höchstpunktzahl').color,
+        _styleOf(tester, _highScoreLabel).color,
         WelcomePalette.cardTextMuted,
       );
       expect(_styleOf(tester, '7').color, WelcomePalette.scoreValue);
     });
 
     testWidgets('uses big, easy to read letters', (tester) async {
-      await _pumpCard(tester, highScore: 7);
+      await _pumpCard(tester, highScore: '7');
 
       expect(_styleOf(tester, 'Endlosspiel').fontSize, 26);
       expect(_styleOf(tester, _description).fontSize, 15);
-      expect(_styleOf(tester, 'Höchstpunktzahl').fontSize, 13);
+      expect(_styleOf(tester, _highScoreLabel).fontSize, 13);
       expect(_styleOf(tester, '7').fontSize, 30);
     });
 
@@ -327,7 +331,7 @@ void _friendlyLookTests() {
     ) async {
       await _pumpCard(tester);
 
-      for (final text in ['Endlosspiel', _description, 'Höchstpunktzahl']) {
+      for (final text in ['Endlosspiel', _description, _highScoreLabel]) {
         expect(_styleOf(tester, text).letterSpacing, anyOf(isNull, 0));
         expect(_styleOf(tester, text).height, isNull);
       }

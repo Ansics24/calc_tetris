@@ -7,6 +7,8 @@ import 'package:equablocks/equablocks_game.dart';
 import 'package:equablocks/grid/grid.dart';
 import 'package:equablocks/layout/footer/cannon_button.dart';
 import 'package:equablocks/layout/header/confirm_button.dart';
+import 'package:equablocks/layout/header/next_block_display.dart';
+import 'package:equablocks/layout/header/score/score_display.dart';
 import 'package:equablocks/layout/header/stop_button.dart';
 import 'package:equablocks/persistence/database_service.dart';
 import 'package:equablocks/persistence/in_memory_database_service.dart';
@@ -15,7 +17,7 @@ import 'package:equablocks/screens/endless/endless_game.dart';
 import 'package:equablocks/screens/stopgame/stop_game_dialog.dart';
 import 'package:equablocks/screens/welcome/welcome_screen.dart';
 import 'package:equablocks/theme/welcome_palette.dart';
-import 'package:flame/game.dart';
+import 'package:flame/components.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/load_game_font.dart';
@@ -127,6 +129,30 @@ void main() {
 
     expect(game.router.currentRoute.name, EquablocksGame.tutorialRoute);
     expect(find.byType(WelcomeScreen), findsNothing);
+  });
+
+  group('header of the endless game', () {
+    testWidgets('labels score and next block in german on a german device', (
+      tester,
+    ) async {
+      final game = await _pumpEndlessGame(tester);
+
+      expect(
+        game.descendants().whereType<ScoreDisplay>().single.label,
+        'Punkte',
+      );
+      expect(
+        game
+            .descendants()
+            .whereType<NextBlockDisplay>()
+            .single
+            .children
+            .whereType<TextComponent>()
+            .single
+            .text,
+        'Nächster Stein',
+      );
+    });
   });
 
   group('footer of the endless game', () {
@@ -383,6 +409,17 @@ void main() {
 
       expect(_stopDialog(game), isNotNull);
       expect(game.router.currentRoute.name, EquablocksGame.endlessRoute);
+    });
+
+    testWidgets('asks in german on a german device', (tester) async {
+      final game = await _pumpEndlessGame(tester);
+
+      await _pressStop(tester, game);
+
+      final dialog = _stopDialog(game)!;
+      expect(dialog.messageText.text, 'Spiel wirklich beenden?');
+      expect(dialog.yesButton.label, 'Ja');
+      expect(dialog.noButton.label, 'Nein');
     });
 
     testWidgets('closes the question and goes on playing on Nein', (

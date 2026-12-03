@@ -1,7 +1,11 @@
 import 'package:equablocks/screens/credits/credit.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../support/fake_game_texts.dart';
+
 void main() {
+  final credits = creditsFor(FakeGameTexts());
+
   group('credits list', () {
     test('names every used third party work', () {
       expect(credits.map((credit) => credit.title), [
@@ -20,6 +24,16 @@ void main() {
         expect(credit.usage, isNotEmpty, reason: credit.title);
         expect(Uri.parse(credit.sourceUrl).hasScheme, isTrue);
       }
+    });
+
+    test('tells the usage of every work in the language of the player', () {
+      expect(credits.map((credit) => credit.usage), [
+        'creditUsageFont',
+        'creditUsageWelcomeMusic',
+        'creditUsageSolvedSound',
+        'creditUsagePlacedSound',
+        'creditUsageCannonSound',
+      ]);
     });
 
     test('names the license of each work', () {
@@ -80,7 +94,8 @@ void main() {
       );
     });
 
-    test('tells that the audio files were converted', () {
+    test('tells in the language of the player that the audio files were '
+        'converted', () {
       for (final title in [
         'Puzzle Menu',
         'Correct Bell',
@@ -89,7 +104,7 @@ void main() {
       ]) {
         expect(
           credit(title).changes,
-          'Format in m4a konvertiert',
+          'creditChangeConvertedToM4a',
           reason: title,
         );
       }

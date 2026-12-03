@@ -32,6 +32,9 @@ abstract interface class GameTexts {
   /// Label above the best score reached so far.
   String get highScoreLabel;
 
+  /// Label next to the number of [days] in a row a game mode was played.
+  String streakLabel(int days);
+
   /// Leads to the licenses of the used fonts, music and sounds.
   String get creditsLabel;
 
@@ -52,7 +55,9 @@ abstract interface class GameTexts {
   String get tutorialCannonHint;
   String get tutorialCannonActiveHint;
   String get tutorialCannonDone;
-  String get tutorialFinished;
+
+  /// Explains the daily streak; [minutes] is the play time needed per day.
+  String tutorialFinished(int minutes);
   String get tutorialNext;
   String get tutorialBackToStart;
   String get tutorialRetry;

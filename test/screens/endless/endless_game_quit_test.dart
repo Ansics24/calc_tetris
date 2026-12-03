@@ -8,6 +8,7 @@ import 'package:equablocks/persistence/database_service.dart';
 import 'package:equablocks/persistence/in_memory_database_service.dart';
 import 'package:equablocks/persistence/model/game_mode.dart';
 import 'package:equablocks/persistence/model/game_mode_name.dart';
+import 'package:equablocks/persistence/model/play_day.dart';
 import 'package:equablocks/screens/endless/endless_game.dart';
 import 'package:equablocks/screens/stopgame/stop_game_dialog.dart';
 import 'package:flame/game.dart';
@@ -29,6 +30,16 @@ class _SlowDatabaseService implements DatabaseService {
   @override
   Future<bool> saveHighscoreIfHigher(GameModeName name, int score) =>
       _saving.future;
+
+  @override
+  Future<void> addPlayTime(
+    GameModeName name,
+    DateTime day,
+    Duration playTime,
+  ) async {}
+
+  @override
+  Future<List<PlayDay>> loadPlayDays(GameModeName name) async => [];
 }
 
 /// Offers texts like the real game does, so the stop dialog can ask.

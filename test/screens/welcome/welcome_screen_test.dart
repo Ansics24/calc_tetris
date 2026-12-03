@@ -5,6 +5,7 @@ import 'package:equablocks/persistence/database_service.dart';
 import 'package:equablocks/persistence/in_memory_database_service.dart';
 import 'package:equablocks/persistence/model/game_mode.dart';
 import 'package:equablocks/persistence/model/game_mode_name.dart';
+import 'package:equablocks/persistence/model/play_day.dart';
 import 'package:equablocks/screens/welcome/card_button.dart';
 import 'package:equablocks/screens/welcome/game_mode_card.dart';
 import 'package:equablocks/screens/welcome/mascot.dart';
@@ -24,7 +25,29 @@ class _FailingDatabaseService implements DatabaseService {
   @override
   Future<bool> saveHighscoreIfHigher(GameModeName name, int score) =>
       Future.error(StateError('database is broken'));
+
+  @override
+  Future<void> addPlayTime(
+    GameModeName name,
+    DateTime day,
+    Duration playTime,
+  ) async {}
+
+  @override
+  Future<List<PlayDay>> loadPlayDays(GameModeName name) async => [];
 }
+
+/// A text outside the streak area, which shows numbers as well.
+Finder _highScoreText(String text) => find.byElementPredicate((element) {
+  final widget = element.widget;
+  if (widget is! Text || widget.data != text) return false;
+  var inStreak = false;
+  element.visitAncestorElements((ancestor) {
+    if (ancestor.widget.key == GameModeCard.streakKey) inStreak = true;
+    return !inStreak;
+  });
+  return !inStreak;
+});
 
 final GameTexts _german = resolveGameTexts([const Locale('de')]);
 final GameTexts _english = resolveGameTexts([const Locale('en')]);
@@ -229,20 +252,20 @@ void _highScoreTests() {
     testWidgets('stays 0 when nothing was saved yet', (tester) async {
       await _pumpScreen(tester, databaseService: InMemoryDatabaseService());
 
-      expect(find.text('0'), findsOneWidget);
+      expect(_highScoreText('0'), findsOneWidget);
     });
 
     testWidgets('stays 0 when the database can not be read', (tester) async {
       await _pumpScreen(tester, databaseService: _FailingDatabaseService());
 
-      expect(find.text('0'), findsOneWidget);
+      expect(_highScoreText('0'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
 
     testWidgets('is 0 without a given database service', (tester) async {
       await _pumpScreen(tester);
 
-      expect(find.text('0'), findsOneWidget);
+      expect(_highScoreText('0'), findsOneWidget);
     });
   });
 }

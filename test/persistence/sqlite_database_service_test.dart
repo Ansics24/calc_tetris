@@ -9,6 +9,7 @@ import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'package:test/test.dart';
 
 import 'database_service_contract.dart';
+import 'play_time_contract.dart';
 
 void main() {
   sqfliteFfiInit();
@@ -24,6 +25,15 @@ void main() {
     });
 
     databaseServiceContract(() async {
+      final service = SqliteDatabaseService(
+        databaseFactory: databaseFactoryFfi,
+        path: inMemoryDatabasePath,
+      );
+      opened.add(service);
+      return service;
+    });
+
+    playTimeContract(() async {
       final service = SqliteDatabaseService(
         databaseFactory: databaseFactoryFfi,
         path: inMemoryDatabasePath,

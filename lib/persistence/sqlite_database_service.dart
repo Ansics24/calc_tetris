@@ -1,7 +1,9 @@
 import 'package:equablocks/persistence/database_service.dart';
 import 'package:equablocks/persistence/model/game_mode.dart';
 import 'package:equablocks/persistence/model/game_mode_name.dart';
+import 'package:equablocks/persistence/model/play_day.dart';
 import 'package:equablocks/persistence/sql/game_mode.sql.dart';
+import 'package:equablocks/persistence/sql/play_day.sql.dart';
 import 'package:path/path.dart' as p;
 import 'package:sqflite/sqflite.dart'
     show
@@ -34,6 +36,10 @@ class SqliteDatabaseService implements DatabaseService {
         onOpen: (db) async {
           await db.execute(GameModeSql.createTable);
           for (final update in GameModeSql.updates) {
+            await db.execute(update);
+          }
+          await db.execute(PlayDaySql.createTable);
+          for (final update in PlayDaySql.updates) {
             await db.execute(update);
           }
         },
@@ -77,6 +83,60 @@ class SqliteDatabaseService implements DatabaseService {
       return true;
     });
   }
+
+  @override
+  Future<void> addPlayTime(
+    GameModeName name,
+    DateTime day,
+    Duration playTime,
+  ) async {
+    if (playTime.isNegative) {
+      throw ArgumentError.value(playTime, 'playTime', 'must not be negative');
+    }
+    if (playTime == Duration.zero) {
+      return;
+    }
+    final db = await _db;
+    await db.transaction((txn) async {
+      final key = _dayKey(day);
+      final updated = await txn.rawUpdate(
+        'UPDATE ${PlayDaySql.tableName} '
+        'SET play_millis = play_millis + ? WHERE game_mode = ? AND day = ?',
+        [playTime.inMilliseconds, name.value, key],
+      );
+      if (updated == 0) {
+        await txn.insert(PlayDaySql.tableName, {
+          'game_mode': name.value,
+          'day': key,
+          'play_millis': playTime.inMilliseconds,
+        });
+      }
+    });
+  }
+
+  @override
+  Future<List<PlayDay>> loadPlayDays(GameModeName name) async {
+    final db = await _db;
+    final rows = await db.query(
+      PlayDaySql.tableName,
+      where: 'game_mode = ?',
+      whereArgs: [name.value],
+      orderBy: 'day',
+    );
+    return [
+      for (final row in rows)
+        PlayDay(
+          day: DateTime.parse(row['day'] as String),
+          playTime: Duration(milliseconds: row['play_millis'] as int),
+        ),
+    ];
+  }
+
+  /// `yyyy-MM-dd`, which sorts like the dates.
+  String _dayKey(DateTime day) =>
+      '${day.year.toString().padLeft(4, '0')}-'
+      '${day.month.toString().padLeft(2, '0')}-'
+      '${day.day.toString().padLeft(2, '0')}';
 
   Future<GameMode?> _read(DatabaseExecutor executor, GameModeName name) async {
     final rows = await executor.query(

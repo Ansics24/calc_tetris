@@ -7,6 +7,8 @@ import 'package:equablocks/persistence/in_memory_database_service.dart';
 import 'package:equablocks/persistence/model/game_mode_name.dart';
 import 'package:equablocks/screens/welcome/game_mode_card.dart';
 import 'package:equablocks/screens/welcome/mascot.dart';
+import 'package:equablocks/streak/daily_streak_calculator.dart';
+import 'package:equablocks/streak/daily_streak_config.dart';
 import 'package:equablocks/theme/text_theme.dart';
 import 'package:equablocks/theme/welcome_palette.dart';
 import 'package:flutter/widgets.dart';
@@ -21,6 +23,9 @@ class WelcomeScreen extends StatefulWidget {
   final GameTexts texts;
   final DatabaseService? databaseService;
   final MusicPlayer? musicPlayer;
+
+  /// Tells the current time; replaceable for tests.
+  final DateTime Function()? clock;
   final void Function()? onStartEndless;
   final void Function()? onStartTutorial;
   final void Function()? onShowCredits;
@@ -30,6 +35,7 @@ class WelcomeScreen extends StatefulWidget {
     required this.texts,
     this.databaseService,
     this.musicPlayer,
+    this.clock,
     this.onStartEndless,
     this.onStartTutorial,
     this.onShowCredits,
@@ -56,6 +62,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
       widget.musicPlayer ?? SilentMusicPlayer();
 
   int _endlessHighScore = 0;
+  int _endlessStreak = 0;
 
   GameTexts get _texts => widget.texts;
 
@@ -63,6 +70,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
   void initState() {
     super.initState();
     _loadHighScores();
+    _loadStreak();
     _playMusic();
   }
 
@@ -84,6 +92,24 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
       }
     } catch (error) {
       dev.log('Could not load the high scores: $error');
+    }
+  }
+
+  /// Shows the days in a row the endless game was played. A card keeps
+  /// showing 0 if the database can not be read.
+  Future<void> _loadStreak() async {
+    try {
+      final days = await _databaseService.loadPlayDays(GameModeName.endless);
+      final streak = currentStreak(
+        days: days,
+        today: (widget.clock ?? DateTime.now)(),
+        minimumPlayTime: dailyStreakMinimumPlayTime,
+      );
+      if (mounted) {
+        setState(() => _endlessStreak = streak);
+      }
+    } catch (error) {
+      dev.log('Could not load the streak: $error');
     }
   }
 
@@ -149,6 +175,8 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
             description: _texts.endlessDescription,
             highScore: _texts.formatNumber(_endlessHighScore),
             highScoreLabel: _texts.highScoreLabel,
+            streakDays: _texts.formatNumber(_endlessStreak),
+            streakLabel: _texts.streakLabel(_endlessStreak),
             imageName: 'trophy.png',
             onTap: widget.onStartEndless,
             secondaryLabel: _texts.tutorialButton,

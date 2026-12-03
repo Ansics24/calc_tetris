@@ -158,6 +158,12 @@ abstract class AppLocalizations {
   /// **'Höchstpunktzahl'**
   String get highScoreLabel;
 
+  /// Label next to the number of days in a row the player played a game mode, on the game mode card.
+  ///
+  /// In de, this message translates to:
+  /// **'{days, plural, =1{Tag in Folge} other{Tage in Folge}}'**
+  String streakLabel(int days);
+
   /// Link on the welcome screen to the licenses of the used fonts, music and sounds.
   ///
   /// In de, this message translates to:
@@ -260,11 +266,11 @@ abstract class AppLocalizations {
   /// **'Sehr gut! Im Spiel bleibt die Kanone aktiv, bis alle Schüsse verbraucht sind. Dann geht es normal weiter.'**
   String get tutorialCannonDone;
 
-  /// Tutorial: last message.
+  /// Tutorial: last message. Explains the daily streak and how long the player has to play per day to keep it.
   ///
   /// In de, this message translates to:
-  /// **'Geschafft! Jetzt kennst du alles, was du fürs Spielen brauchst. Viel Spaß beim Endlosspiel!'**
-  String get tutorialFinished;
+  /// **'Geschafft! Jetzt kennst du alles, was du fürs Spielen brauchst. Spiele das Endlosspiel jeden Tag mindestens {minutes, plural, =1{1 Minute} other{{minutes} Minuten}}, dann wächst auf dem Startbildschirm dein Zähler „Tage in Folge“. Viel Spaß!'**
+  String tutorialFinished(int minutes);
 
   /// Tutorial: button of a message that goes on to the next step.
   ///

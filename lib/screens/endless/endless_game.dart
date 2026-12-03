@@ -28,6 +28,7 @@ import 'package:equablocks/screens/gameover/game_over_hint.dart';
 import 'package:equablocks/screens/gameover/game_over_listener.dart';
 import 'package:equablocks/screens/stopgame/stop_game_dialog.dart';
 import 'package:equablocks/screens/welcome/sky_background.dart';
+import 'package:equablocks/streak/play_time_tracker.dart';
 import 'package:equablocks/util/int_vector_2.dart';
 import 'package:flame/components.dart';
 
@@ -37,6 +38,9 @@ class EndlessGame extends PositionComponent
         PowerUpFoundListener,
         PowerUpSelectedListener,
         PowerUpUsedListener {
+  /// How often the played time is saved while the game runs.
+  static const Duration playTimeFlushInterval = Duration(seconds: 15);
+
   /// Called when the player confirmed to end the game.
   final void Function()? onQuit;
 
@@ -44,6 +48,14 @@ class EndlessGame extends PositionComponent
   final ScoreKeeper _scoreKeeper;
   final SoundEffectPlayer _soundEffectPlayer;
   final Map<PowerUpType, double>? _powerUpFindChances;
+  late final PlayTimeTracker _playTimeTracker = PlayTimeTracker(
+    flushInterval: playTimeFlushInterval,
+    onFlush: (playTime) => _databaseService.addPlayTime(
+      GameModeName.endless,
+      DateTime.now(),
+      playTime,
+    ),
+  );
   late final Footer _footer;
   late final EndlessGameGridController _gridController;
   late final PowerUpHandler _powerUps = PowerUpHandler(
@@ -159,22 +171,44 @@ class EndlessGame extends PositionComponent
     final dialog = StopGameDialog(
       size: size,
       // Quits only after saving, so the welcome screen shows the new score.
-      onConfirm: () => _saveScore().then((_) => onQuit?.call()),
+      onConfirm: () => Future.wait([
+        _saveScore(),
+        recordPlayTime(),
+      ]).then((_) => onQuit?.call()),
       onCancel: _closeStopDialog,
     );
     _stopDialog = dialog;
+    _playTimeTracker.paused = true;
     add(dialog);
   }
 
   void _closeStopDialog() {
     _stopDialog?.removeFromParent();
     _stopDialog = null;
+    _playTimeTracker.paused = false;
   }
 
   @override
   void onGameOver() {
+    _playTimeTracker.paused = true;
+    recordPlayTime();
     _saveScore();
     add(GameOverHint(size: size));
+  }
+
+  /// Saves the time played so far for the daily streak.
+  Future<void> recordPlayTime() => _playTimeTracker.flush();
+
+  @override
+  void update(double dt) {
+    super.update(dt);
+    _playTimeTracker.update(dt);
+  }
+
+  @override
+  void onRemove() {
+    recordPlayTime();
+    super.onRemove();
   }
 
   /// Stores the reached score if it beats the highscore. A failing database

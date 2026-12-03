@@ -40,6 +40,15 @@
   "@highScoreLabel": {
     "description": "Label above the best score reached so far in a game mode."
   },
+  "streakLabel": "{days, plural, =1{Tag in Folge} other{Tage in Folge}}",
+  "@streakLabel": {
+    "description": "Label next to the number of days in a row the player played a game mode, on the game mode card.",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
   "creditsLabel": "Lizenzen",
   "@creditsLabel": {
     "description": "Link on the welcome screen to the licenses of the used fonts, music and sounds."
@@ -108,9 +117,14 @@
   "@tutorialCannonDone": {
     "description": "Tutorial: message after the player used the cannon."
   },
-  "tutorialFinished": "Geschafft! Jetzt kennst du alles, was du fürs Spielen brauchst. Viel Spaß beim Endlosspiel!",
+  "tutorialFinished": "Geschafft! Jetzt kennst du alles, was du fürs Spielen brauchst. Spiele das Endlosspiel jeden Tag mindestens {minutes, plural, =1{1 Minute} other{{minutes} Minuten}}, dann wächst auf dem Startbildschirm dein Zähler „Tage in Folge“. Viel Spaß!",
   "@tutorialFinished": {
-    "description": "Tutorial: last message."
+    "description": "Tutorial: last message. Explains the daily streak and how long the player has to play per day to keep it.",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
   },
   "tutorialNext": "Weiter",
   "@tutorialNext": {

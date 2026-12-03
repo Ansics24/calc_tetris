@@ -42,6 +42,9 @@ class AppLocalizationsGameTexts implements GameTexts {
   String get highScoreLabel => _localizations.highScoreLabel;
 
   @override
+  String streakLabel(int days) => _localizations.streakLabel(days);
+
+  @override
   String get creditsLabel => _localizations.creditsLabel;
 
   @override
@@ -94,7 +97,8 @@ class AppLocalizationsGameTexts implements GameTexts {
   String get tutorialCannonDone => _localizations.tutorialCannonDone;
 
   @override
-  String get tutorialFinished => _localizations.tutorialFinished;
+  String tutorialFinished(int minutes) =>
+      _localizations.tutorialFinished(minutes);
 
   @override
   String get tutorialNext => _localizations.tutorialNext;

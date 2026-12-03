@@ -1,5 +1,6 @@
 import 'package:equablocks/l10n/game_texts.dart';
 import 'package:equablocks/screens/tutorial/tutorial_step.dart';
+import 'package:equablocks/streak/daily_streak_config.dart';
 import 'package:equablocks/util/int_vector_2.dart';
 
 /// The size of the grid all tutorial boards use.
@@ -93,7 +94,7 @@ List<TutorialStep> tutorialScript(GameTexts texts) => [
     texts.tutorialCannonDone,
   ),
   MessageStep(
-    texts.tutorialFinished,
+    texts.tutorialFinished(dailyStreakMinimumPlayTime.inMinutes),
     buttonLabel: texts.tutorialBackToStart,
   ),
 ];

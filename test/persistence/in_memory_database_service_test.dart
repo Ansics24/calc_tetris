@@ -4,9 +4,11 @@ import 'package:equablocks/persistence/model/game_mode_name.dart';
 import 'package:test/test.dart';
 
 import 'database_service_contract.dart';
+import 'play_time_contract.dart';
 
 void main() {
   databaseServiceContract(() async => InMemoryDatabaseService());
+  playTimeContract(() async => InMemoryDatabaseService());
 
   test('can be used as DatabaseService', () {
     final DatabaseService service = InMemoryDatabaseService();

@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -38,6 +39,17 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get highScoreLabel => 'Höchstpunktzahl';
+
+  @override
+  String streakLabel(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Tage in Folge',
+      one: 'Tag in Folge',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get creditsLabel => 'Lizenzen';
@@ -105,8 +117,15 @@ class AppLocalizationsDe extends AppLocalizations {
       'Sehr gut! Im Spiel bleibt die Kanone aktiv, bis alle Schüsse verbraucht sind. Dann geht es normal weiter.';
 
   @override
-  String get tutorialFinished =>
-      'Geschafft! Jetzt kennst du alles, was du fürs Spielen brauchst. Viel Spaß beim Endlosspiel!';
+  String tutorialFinished(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutes Minuten',
+      one: '1 Minute',
+    );
+    return 'Geschafft! Jetzt kennst du alles, was du fürs Spielen brauchst. Spiele das Endlosspiel jeden Tag mindestens $_temp0, dann wächst auf dem Startbildschirm dein Zähler „Tage in Folge“. Viel Spaß!';
+  }
 
   @override
   String get tutorialNext => 'Weiter';

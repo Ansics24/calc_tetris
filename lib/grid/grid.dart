@@ -58,12 +58,6 @@ class Grid extends PositionComponent with TapCallbacks {
     size = gridSize;
     position = boardPosition + (boardSize - gridSize) / 2;
 
-    dev.log('Cell based on x: $calcCellSizeBasedOnX');
-    dev.log('Cell based on y: $calcCellSizeBasedOnY');
-    dev.log('Cell size used: $_cellSize');
-    dev.log('BoardSize: $boardSize');
-    dev.log('Position of Grid: $position');
-
     addGridVisualization();
     _placeInitialContent();
 

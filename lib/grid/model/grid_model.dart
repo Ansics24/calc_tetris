@@ -125,12 +125,10 @@ class GridModel implements GridModelAware {
 
   bool isPositionBlocked(IntVector2 gridPosition) {
     if (gridPosition.x >= _model.length || gridPosition.x < 0) {
-      log('$gridPosition is out of grid by x');
       return true;
     }
 
     if (gridPosition.y >= _model[0].length || gridPosition.y < 0) {
-      log('$gridPosition is out of grid by y');
       return true;
     }
 
@@ -138,7 +136,6 @@ class GridModel implements GridModelAware {
     if (componentAtPosition == null) {
       return false;
     }
-    log('$gridPosition is blocked by $componentAtPosition');
     return true;
   }
 

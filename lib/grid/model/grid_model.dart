@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:equablocks/block/compound_block_component.dart';
 import 'package:equablocks/block/model/null_block.dart';
 import 'package:equablocks/block/single_block_component.dart';

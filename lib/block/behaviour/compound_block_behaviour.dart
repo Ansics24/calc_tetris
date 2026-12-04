@@ -16,4 +16,13 @@ abstract class CompoundBlockBehaviour extends PositionComponent {
     gridController = grid.controller;
     size = owner.size;
   }
+
+  /// The owner changes its size when it is rotated. The behaviour covers the
+  /// owner's cells, so it has to follow, or touches on cells that are new
+  /// would miss it.
+  @override
+  void update(double dt) {
+    super.update(dt);
+    size = owner.size;
+  }
 }
